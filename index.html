@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Cadastre seu CNPJ, MEI ou CPF no Coleta Express e comece a ganhar de R$ 6 mil a R$ 14 mil com coletas.">
+    <meta name="robots" content="noindex, follow">
+    <title>Cadastro — Coleta Express</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.cnpja.com.br">
+    <link rel="dns-prefetch" href="https://api.cnpja.com.br">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"></noscript>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --azul: #2563eb;
+            --azul-escuro: #1e40af;
+            --verde: #22c55e;
+            --verde-escuro: #16a34a;
+            --amarelo: #facc15;
+            --vermelho: #ef4444;
+            --escuro: #0b1220;
+            --texto: #0f172a;
+            --texto-suave: #64748b;
+            --borda: #e2e8f0;
+            --fundo: #f8fafc;
+            --raio-md: 16px;
+            --raio-lg: 24px;
+            --sombra-lg: 0 24px 60px rgba(0,0,0,.18);
+            --transicao: 200ms cubic-bezier(.4,0,.2,1);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar { width: 10px; height: 10px; }
+            ::-webkit-scrollbar-track { background: #f1f5f9; }
+            ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        }
+
+        ::selection { background: var(--azul); color: #fff; }
+        :focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
+
+        input, select, textarea, button {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .container { max-width: 768px; margin: 0 auto; padding: 0 16px; }
+        .container-wide { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px;
+            padding: 0; margin: -1px; overflow: hidden;
+            clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+        .sr-only:focus {
+            position: fixed; top: 8px; left: 8px;
+            width: auto; height: auto; padding: 8px 16px;
+            background: var(--azul); color: #fff;
+            border-radius: 8px; font-weight: 700; z-index: 100002;
+        }
+
+        .hidden { display: none !important; }
+
+        /* NAV */
+        .nav {
+            background: rgba(255,255,255,.9);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding-top: var(--safe-top);
+        }
+        .nav-inner {
+            display: flex; justify-content: space-between;
+            align-items: center; height: 64px;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo-icon {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            padding: 8px; border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(37,99,235,.3);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px;
+        }
+        .nav-logo-title { font-weight: 900; font-size: 17px; letter-spacing: -0.02em; color: var(--texto); }
+        .nav-logo-title span { color: var(--azul); }
+        .nav-logo-sub {
+            display: block; font-size: 9px; font-weight: 600;
+            color: #94a3b8; text-transform: uppercase;
+            letter-spacing: 1px; margin-top: 2px;
+        }
+        .nav-back {
+            font-size: 12px; font-weight: 700; color: #475569;
+            text-decoration: none; display: flex; align-items: center;
+            gap: 4px; padding: 8px 12px; min-height: 44px;
+            border-radius: 8px; transition: color var(--transicao);
+        }
+        .nav-back:hover { color: var(--azul); }
+
+        /* HERO */
+        .hero-bg {
+            background:
+                radial-gradient(1200px 600px at 80% -10%, rgba(52,131,250,.35), transparent 60%),
+                radial-gradient(900px 500px at -10% 20%, rgba(238,77,45,.18), transparent 60%),
+                linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+            color: #fff;
+            padding: 48px 16px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(#fff 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: .07; pointer-events: none;
+        }
+        .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; text-align: center; }
+
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.10);
+            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            color: #bfdbfe; padding: 6px 14px; border-radius: 999px;
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(26px, 6vw, 40px);
+            font-weight: 900; letter-spacing: -0.02em;
+            line-height: 1.1; margin-bottom: 12px;
+        }
+        .hero-title .grad {
+            background: linear-gradient(90deg, #fde047, #fdba74);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 15px; color: #cbd5e1;
+            max-width: 520px; margin: 0 auto 16px;
+            line-height: 1.55;
+        }
+
+        .contador-wrap {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(34,197,94,.10);
+            border: 1px solid rgba(34,197,94,.25);
+            color: #86efac; padding: 6px 14px;
+            border-radius: 999px; font-size: 11px; font-weight: 700;
+        }
+        .contador-wrap .dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--verde);
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.3); }
+        }
+        .contador-wrap b { color: #fff; }
+
+        /* MAIN */
+        .main { padding: 0 16px 64px; margin-top: -32px; position: relative; z-index: 10; }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            border-radius: var(--raio-lg);
+            box-shadow: var(--sombra-lg);
+            border: 1px solid #f1f5f9;
+            padding: 24px;
+        }
+        @media (min-width: 768px) { .card { padding: 40px; } }
+
+        /* PROGRESSO */
+        .progresso-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .progresso-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .5px; }
+        .progresso-texto { font-size: 11px; font-weight: 900; color: var(--azul); }
+        .progresso-wrap { background: #f1f5f9; border-radius: 999px; height: 6px; overflow: hidden; }
+        .progresso-barra {
+            height: 100%; background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border-radius: 999px; width: 16%;
+            transition: width .5s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* STEPS */
+        .steps {
+            display: flex; align-items: center; justify-content: space-between;
+            margin: 24px 0; padding-bottom: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            overflow-x: auto; -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .steps::-webkit-scrollbar { display: none; }
+
+        .step {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .5px;
+            color: #94a3b8; flex-shrink: 0;
+            transition: color var(--transicao);
+        }
+        .step .num {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--borda); color: #64748b;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 900;
+            transition: all var(--transicao);
+            flex-shrink: 0;
+        }
+        .step.ativo { color: var(--azul); }
+        .step.ativo .num { background: var(--azul); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,.4); }
+        .step.feito { color: var(--verde-escuro); }
+        .step.feito .num { background: var(--verde); color: #fff; }
+        .step-label { display: none; }
+        @media (min-width: 640px) { .step-label { display: inline; } }
+        .step-line { flex: 1; height: 2px; background: var(--borda); margin: 0 8px; min-width: 16px; }
+
+        /* FORM */
+        .form-etapa { display: flex; flex-direction: column; gap: 20px; }
+        .etapa-animada { animation: slideIn .35s cubic-bezier(.4,0,.2,1); }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .grid-2 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        .grid-3 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        @media (min-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        .span-2 { grid-column: span 2; }
+        @media (max-width: 639px) { .span-2 { grid-column: auto; } }
+
+        .field-label {
+            display: block; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .5px;
+            color: #475569; margin-bottom: 6px;
+        }
+
+        .input-base {
+            width: 100%; background: #fff;
+            border: 2px solid var(--borda);
+            border-radius: var(--raio-md);
+            padding: 14px 16px;
+            font-size: 16px; font-weight: 600;
+            color: var(--texto);
+            transition: border-color var(--transicao), box-shadow var(--transicao);
+            min-height: 48px;
+        }
+        .input-base.com-icone { padding-left: 46px; }
+        .input-base::placeholder { color: #94a3b8; font-weight: 500; }
+        .input-base:hover { border-color: #cbd5e1; }
+        .input-base:focus {
+            outline: none; border-color: var(--azul);
+            box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+        }
+        .input-base.erro { border-color: var(--vermelho); background: #fef2f2; }
+        .input-base.ok { border-color: var(--verde); background: #f0fdf4; }
+
+        .input-wrap { position: relative; }
+        .input-icon {
+            position: absolute; left: 16px; top: 50%;
+            transform: translateY(-50%); color: #94a3b8;
+            font-size: 15px; pointer-events: none;
+        }
+        .input-right {
+            position: absolute; right: 12px; top: 50%;
+            transform: translateY(-50%); color: #94a3b8;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .helper { font-size: 11px; font-weight: 600; margin-top: 4px; color: var(--texto-suave); }
+        .helper.erro { color: #dc2626; }
+        .helper.ok { color: var(--verde-escuro); }
+
+        /* BOTÕES */
+        .btn-primary {
+            background: var(--verde); color: #fff;
+            font-weight: 900; font-size: 16px;
+            padding: 18px 24px; border-radius: var(--raio-md);
+            width: 100%; border: none; cursor: pointer;
+            transition: all var(--transicao);
+            box-shadow: 0 12px 32px rgba(34,197,94,.35);
+            min-height: 56px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--verde-escuro); transform: translateY(-2px); }
+        .btn-primary:active:not(:disabled) { transform: scale(.98); }
+        .btn-primary:disabled { background: #9ca3af; cursor: not-allowed; box-shadow: none; }
+
+        .btn-ghost {
+            padding: 12px 24px; border-radius: var(--raio-md);
+            font-weight: 700; font-size: 14px;
+            color: #475569; background: transparent;
+            border: none; cursor: pointer;
+            transition: background var(--transicao);
+            min-height: 48px;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .btn-ghost:hover { background: #f1f5f9; }
+
+        .btn-row { display: flex; gap: 12px; padding-top: 8px; }
+
+        /* Botão "Consultar CNPJ" manual */
+        .btn-consultar {
+            background: var(--azul); color: #fff;
+            font-weight: 800; font-size: 14px;
+            padding: 12px 20px; border-radius: 12px;
+            border: none; cursor: pointer;
+            transition: all var(--transicao);
+            display: inline-flex; align-items: center; gap: 8px;
+            min-height: 44px;
+            margin-top: 8px;
+        }
+        .btn-consultar:hover:not(:disabled) { background: var(--azul-escuro); }
+        .btn-consultar:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,.4);
+            border-top-color: #fff; border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* TOAST */
+        .toast {
+            position: fixed; bottom: calc(24px + var(--safe-bottom));
+            left: 50%; transform: translateX(-50%) translateY(120%);
+            background: #0f172a; color: #fff;
+            padding: 14px 24px; border-radius: 999px;
+            font-size: 14px; font-weight: 700;
+            box-shadow: var(--sombra-lg);
+            z-index: 100001;
+            transition: transform .3s ease;
+            display: flex; align-items: center; gap: 10px;
+            max-width: calc(100vw - 32px);
+            pointer-events: none;
+        }
+        .toast.ativo { transform: translateX(-50%) translateY(0); }
+        .toast.erro { background: #7f1d1d; }
+        .toast.ok { background: #14532d; }
+
+        /* INFO BOX */
+        .info-box {
+            background: #f8fafc; border: 1px solid var(--borda);
+            border-radius: 16px; padding: 16px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .info-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+        .info-row i { color: var(--azul); margin-top: 2px; flex-shrink: 0; }
+        .info-row .titulo { font-weight: 900; color: var(--texto); font-size: 13px; }
+        .info-row .sub { color: var(--texto-suave); font-size: 11px; font-weight: 600; }
+
+        .info-box.azul { background: #eff6ff; border-color: #bfdbfe; }
+        .info-box.azul i { color: var(--azul); }
+        .info-box.azul .titulo { color: #1e40af; }
+        .info-box.azul .sub { color: #1e3a8a; }
+
+        .info-box.verde { background: #f0fdf4; border-color: #bbf7d0; }
+        .info-box.verde i { color: var(--verde-escuro); }
+        .info-box.verde .titulo { color: #14532d; }
+        .info-box.verde .sub { color: #166534; }
+
+        .info-box.amarelo { background: #fefce8; border-color: #fde047; }
+        .info-box.amarelo i { color: #a16207; }
+        .info-box.amarelo .titulo { color: #713f12; }
+        .info-box.amarelo .sub { color: #854d0e; }
+
+        /* BANK */
+        .bank-option {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px; border: 2px solid var(--borda);
+            border-radius: 14px; cursor: pointer;
+            transition: all var(--transicao);
+            min-height: 52px;
+        }
+        .bank-option:hover { border-color: #cbd5e1; background: #f8fafc; }
+        .bank-option.selecionado { border-color: var(--azul); background: #eff6ff; }
+        .bank-option input { accent-color: var(--azul); }
+        .bank-option span { font-size: 13px; font-weight: 700; color: #334155; }
+
+        .bank-dropdown {
+            position: absolute; left: 0; right: 0;
+            margin-top: 8px; background: #fff;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.18);
+            z-index: 50; max-height: 300px;
+            overflow: hidden; display: flex; flex-direction: column;
+        }
+        .bank-dropdown-busca { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+        .bank-dropdown-busca input {
+            width: 100%; background: #f8fafc;
+            border: 1px solid var(--borda); border-radius: 12px;
+            padding: 8px 16px; font-size: 14px; font-weight: 600;
+            outline: none;
+        }
+        .bank-dropdown-busca input:focus { border-color: var(--azul); }
+        .bank-lista { max-height: 224px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .bank-item {
+            width: 100%; text-align: left; padding: 12px 16px;
+            background: transparent; border: none;
+            border-bottom: 1px solid #f8fafc;
+            cursor: pointer; transition: background var(--transicao);
+            display: flex; align-items: center; gap: 12px;
+            min-height: 48px;
+        }
+        .bank-item:hover { background: #eff6ff; }
+        .bank-item .codigo {
+            font-size: 10px; font-weight: 900; color: #64748b;
+            background: #f1f5f9; padding: 2px 8px;
+            border-radius: 6px; flex-shrink: 0;
+        }
+        .bank-item .nome {
+            font-size: 13px; font-weight: 700; color: #334155;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+
+        /* EMAIL SUGESTÃO */
+        .email-sugestao {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #eff6ff; color: #1e40af;
+            padding: 6px 12px; border-radius: 999px;
+            font-size: 11px; font-weight: 700;
+            cursor: pointer; transition: all var(--transicao);
+            border: none; margin-top: 6px; min-height: 32px;
+        }
+        .email-sugestao:hover { background: #dbeafe; }
+
+        /* RESUMO */
+        .resumo-bloco {
+            background: #f8fafc; border: 1px solid var(--borda);
+            border-radius: 14px; padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .resumo-bloco .titulo {
+            font-size: 11px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: .5px;
+            color: #64748b; margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .resumo-bloco .editar {
+            font-size: 10px; color: var(--azul);
+            font-weight: 700; cursor: pointer;
+            text-transform: none; letter-spacing: 0;
+            background: none; border: none;
+            padding: 4px 8px; min-height: 32px;
+        }
+        .resumo-bloco .editar:hover { text-decoration: underline; }
+        .resumo-bloco .linha {
+            font-size: 13px; font-weight: 600;
+            color: var(--texto); line-height: 1.5;
+            word-break: break-word;
+        }
+        .resumo-bloco .linha span { color: var(--texto-suave); font-weight: 500; }
+
+        /* SELOS */
+        .selos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
+        .selo {
+            background: #fff; border-radius: 16px;
+            padding: 14px 8px; border: 1px solid #f1f5f9;
+            text-align: center;
+        }
+        .selo i { color: var(--azul); font-size: 20px; display: block; margin-bottom: 4px; }
+        .selo p {
+            font-size: 10px; font-weight: 700; color: #475569;
+            text-transform: uppercase; letter-spacing: .3px; line-height: 1.2;
+        }
+
+        /* FOOTER */
+        .footer { background: #fff; padding: 32px 16px; border-top: 1px solid #f1f5f9; text-align: center; }
+        .footer p {
+            font-size: 10px; color: #94a3b8; text-transform: uppercase;
+            font-weight: 600; line-height: 1.6;
+            max-width: 520px; margin: 0 auto 16px;
+        }
+        .footer .copy {
+            font-size: 10px; font-weight: 900; color: #cbd5e1;
+            letter-spacing: .3em; text-transform: uppercase;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed; bottom: calc(24px + var(--safe-bottom));
+            right: 20px; width: 56px; height: 56px;
+            background: #25d366; color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 30px rgba(37,211,102,.5);
+            z-index: 9998; transition: all var(--transicao);
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float:active { transform: scale(.95); }
+
+        /* CONFETES */
+        .confete {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 100002;
+            overflow: hidden;
+        }
+        .confete span {
+            position: absolute; width: 10px; height: 10px;
+            opacity: 0; animation: cair 3s ease-in forwards;
+            will-change: transform, opacity;
+        }
+        @keyframes cair {
+            0% { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+        }
+
+        /* CAMPOS PREENCHIDOS */
+        .campo-preenchido { animation: flashOk .6s ease; }
+        @keyframes flashOk {
+            0% { background: #dcfce7; }
+            100% { background: #fff; }
+        }
+
+        /* FORÇA DE SENHA */
+        .forca-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .forca-bg { flex: 1; height: 6px; background: var(--borda); border-radius: 999px; overflow: hidden; }
+        .forca-barra { height: 100%; width: 0; background: var(--vermelho); transition: all .3s; }
+        .forca-texto { font-size: 11px; font-weight: 700; color: #94a3b8; width: 60px; text-align: right; }
+
+        /* TELA DE BOAS-VINDAS */
+        .welcome-screen { text-align: center; padding: 10px 0; }
+
+        .welcome-check {
+            width: 80px; height: 80px;
+            background: var(--verde); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 40px; color: #fff;
+            box-shadow: 0 10px 30px rgba(34,197,94,.4);
+            animation: pulse-check 2s infinite;
+        }
+        @keyframes pulse-check {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(34,197,94,.4); }
+            50% { transform: scale(1.08); box-shadow: 0 15px 40px rgba(34,197,94,.7); }
+        }
+        .welcome-title {
+            font-size: clamp(22px, 5vw, 30px);
+            font-weight: 900; color: var(--texto);
+            letter-spacing: -0.02em; margin-bottom: 6px;
+            line-height: 1.15;
+        }
+        .welcome-title .grad {
+            background: linear-gradient(90deg, #2563eb, #22c55e);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+        }
+
+        .tipo-badge {
+            display: inline-flex; align-items: center;
+            gap: 6px; background: #eff6ff;
+            color: #1e40af; padding: 4px 12px;
+            border-radius: 999px; font-size: 10px;
+            font-weight: 800; text-transform: uppercase;
+            letter-spacing: .5px; margin-bottom: 10px;
+        }
+        .tipo-badge.cpf { background: #fef3c7; color: #92400e; }
+        .tipo-badge.mei { background: #f0fdf4; color: #166534; }
+
+        .falta-enviar-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #fef3c7; color: #92400e;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 12px;
+            border: 1px solid #fde047;
+            animation: pisca-falta 1.5s infinite;
+        }
+        @keyframes pisca-falta {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.05); }
+        }
+
+        .welcome-sub {
+            font-size: 14px; color: var(--texto-suave);
+            font-weight: 600; line-height: 1.55;
+            max-width: 460px; margin: 0 auto 20px;
+        }
+        .welcome-sub b { color: var(--azul); }
+
+        .cta-topo {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px solid #22c55e;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .cta-topo-titulo {
+            font-size: 13px;
+            font-weight: 900;
+            color: #14532d;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .cta-topo-titulo i {
+            color: var(--verde-escuro);
+            margin-right: 4px;
+        }
+        .cta-topo-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: #166534;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+        .cta-topo .btn-primary {
+            box-shadow: 0 12px 32px rgba(34,197,94,.45);
+        }
+        .cta-topo .btn-voltar-topo {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 16px;
+            margin-top: 6px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background var(--transicao);
+            min-height: 40px;
+        }
+        .cta-topo .btn-voltar-topo:hover { background: #f1f5f9; }
+
+        .empresas-agregadas {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: 20px;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+        }
+        .empresas-titulo {
+            font-size: 11px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: .8px;
+            color: #1e40af; margin-bottom: 16px;
+            text-align: center;
+        }
+        .empresas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+        .empresa-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.06);
+            border: 1px solid #f1f5f9;
+            min-height: 100px;
+            transition: transform var(--transicao);
+        }
+        .empresa-card:hover { transform: translateY(-3px); }
+        .empresa-logo {
+            height: 40px;
+            width: auto;
+            max-width: 90%;
+            object-fit: contain;
+            display: block;
+        }
+        .empresa-nome {
+            font-size: 10px;
+            font-weight: 800;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .empresa-card.correios { border-color: #dbeafe; }
+        .empresa-card.shopee { border-color: #fed7aa; }
+        .empresa-card.ml { border-color: #fef08a; }
+
+        .welcome-beneficios {
+            display: flex; flex-direction: column;
+            gap: 10px; margin-bottom: 20px;
+        }
+        .welcome-beneficio {
+            display: flex; align-items: center;
+            gap: 12px; background: #fff;
+            border: 1px solid var(--borda);
+            border-radius: 14px; padding: 12px 14px;
+            text-align: left;
+        }
+        .welcome-beneficio i {
+            color: var(--verde-escuro);
+            font-size: 18px; flex-shrink: 0;
+        }
+        .welcome-beneficio p {
+            font-size: 13px; font-weight: 700;
+            color: var(--texto); line-height: 1.3;
+        }
+        .welcome-beneficio p span {
+            display: block; font-size: 11px;
+            font-weight: 500; color: var(--texto-suave);
+            margin-top: 2px;
+        }
+
+        /* Acessibilidade */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            body { background: #0f172a; color: #f1f5f9; }
+            .card { background: #1e293b; border-color: #334155; }
+            .nav { background: rgba(15,23,42,.9); border-color: #334155; }
+            .nav-logo-title { color: #f1f5f9; }
+            .input-base { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+            .field-label { color: #cbd5e1; }
+            .helper { color: #94a3b8; }
+            .resumo-bloco, .info-box { background: #0f172a; border-color: #334155; }
+            .resumo-bloco .linha { color: #f1f5f9; }
+            .resumo-bloco .titulo { color: #94a3b8; }
+            .selo { background: #1e293b; border-color: #334155; }
+            .selo p { color: #cbd5e1; }
+            .footer { background: #1e293b; border-color: #334155; }
+            .footer p { color: #64748b; }
+            .btn-ghost { color: #cbd5e1; }
+            .btn-ghost:hover { background: #334155; }
+            .steps { border-color: #334155; }
+            .step-line { background: #334155; }
+            .progresso-wrap { background: #334155; }
+            .bank-option { border-color: #334155; background: #1e293b; }
+            .bank-option span { color: #f1f5f9; }
+            .bank-dropdown { background: #1e293b; border-color: #334155; }
+            .bank-dropdown-busca { border-color: #334155; }
+            .bank-dropdown-busca input { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+            .bank-item { border-color: #334155; }
+            .bank-item:hover { background: #334155; }
+            .bank-item .nome { color: #f1f5f9; }
+            .nav-back { color: #cbd5e1; }
+            .welcome-beneficio { background: #0f172a; border-color: #334155; }
+            .welcome-beneficio p { color: #f1f5f9; }
+            .empresas-agregadas { background: linear-gradient(135deg, #1e293b 0%, #14532d 100%); border-color: #334155; }
+            .empresa-card { background: #0f172a; border-color: #334155; }
+            .empresa-nome { color: #e2e8f0; }
+            .cta-topo { background: linear-gradient(135deg, #14532d 0%, #166534 100%); border-color: #22c55e; }
+            .cta-topo-titulo { color: #dcfce7; }
+            .cta-topo-sub { color: #bbf7d0; }
+            .cta-topo .btn-voltar-topo { color: #cbd5e1; }
+            .cta-topo .btn-voltar-topo:hover { background: #334155; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#form-cadastro" class="sr-only">Pular para o formulário</a>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Navegação principal">
+        <div class="container-wide nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
+                </div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-title">Coleta<span>Express</span></span>
+                    <span class="nav-logo-sub">Logística inteligente</span>
+                </div>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg">
+        <div class="hero-inner">
+            <div class="pill">
+                <i class="fas fa-building" aria-hidden="true"></i>
+                Cadastro para estabelecimentos
+            </div>
+            <h1 class="hero-title">
+                Cadastre seu <span class="grad">CNPJ, MEI ou CPF</span><br>
+                e comece a ganhar hoje
+            </h1>
+            <p class="hero-sub">
+                Preencha os dados do seu estabelecimento. A validação é automática e leva menos de 2 minutos.
+            </p>
+            <div class="contador-wrap">
+                <span class="dot"></span>
+                <span><b id="contador-cadastros">1.247</b> estabelecimentos cadastrados hoje</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <main id="form-cadastro" class="main">
+        <div class="container">
+
+            <div class="card">
+
+                <!-- Progresso -->
+                <div>
+                    <div class="progresso-header">
+                        <span class="progresso-label">Progresso</span>
+                        <span class="progresso-texto" id="progresso-texto">Etapa 1 de 6 · 17%</span>
+                    </div>
+                    <div class="progresso-wrap">
+                        <div class="progresso-barra" id="progresso-barra"></div>
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div class="steps">
+                    <div class="step ativo" data-step="1">
+                        <div class="num">1</div>
+                        <span class="step-label">Documento</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <div class="num">2</div>
+                        <span class="step-label">Dados</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <div class="num">3</div>
+                        <span class="step-label">Acesso</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">
+                        <div class="num">4</div>
+                        <span class="step-label">Banco</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="5">
+                        <div class="num">5</div>
+                        <span class="step-label">Boas-vindas</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="6">
+                        <div class="num">6</div>
+                        <span class="step-label">Revisão</span>
+                    </div>
+                </div>
+
+                <form id="form-cadastro-el" novalidate>
+
+                    <!-- ETAPA 1 — DOCUMENTO -->
+                    <div id="etapa-1" class="form-etapa etapa-animada">
+                        <div>
+                            <label for="documento" class="field-label">CNPJ, MEI ou CPF *</label>
+                            <div class="input-wrap">
+                                <input type="text" id="documento" name="documento" inputmode="numeric"
+                                       placeholder="CNPJ, CPF ou MEI"
+                                       class="input-base"
+                                       autocomplete="off"
+                                       aria-describedby="doc-helper"
+                                       required>
+                                <div class="input-right" id="doc-status" aria-hidden="true"></div>
+                            </div>
+                            <p id="doc-helper" class="helper">
+                                Digite o CNPJ (14 dígitos), CPF (11 dígitos) ou MEI. Detectamos automaticamente.
+                            </p>
+
+                            <button type="button" id="btn-consultar-cnpj" class="btn-consultar hidden">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                                Consultar CNPJ manualmente
+                            </button>
+                        </div>
+
+                        <div class="info-box amarelo">
+                            <div class="info-row">
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <div>
+                                    <p class="titulo">Prioridade de cadastro</p>
+                                    <p class="sub">CNPJ e MEI têm prioridade na análise. CPF também é aceito e analisado normalmente.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="dados-cnpj" class="hidden info-box">
+                            <div class="info-row">
+                                <i class="fas fa-building" aria-hidden="true"></i>
+                                <div style="flex:1;min-width:0;">
+                                    <p class="titulo" id="info-razao" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></p>
+                                    <p class="sub" id="info-fantasia"></p>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                <p class="sub" id="info-endereco" style="color:#475569;"></p>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-tag" aria-hidden="true"></i>
+                                <p class="sub" id="info-cnae" style="color:#475569;"></p>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-circle-check" style="color:#16a34a;" aria-hidden="true"></i>
+                                <p class="sub" id="info-situacao" style="color:#166534;font-weight:700;"></p>
+                            </div>
+                        </div>
+
+                        <div id="dados-cpf" class="hidden info-box azul">
+                            <div class="info-row">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <div>
+                                    <p class="titulo" id="cpf-info-titulo">CPF válido</p>
+                                    <p class="sub" id="cpf-info-sub">Você poderá preencher seus dados na próxima etapa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-avancar-1" class="btn-primary" disabled>
+                            Continuar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- ETAPA 2 — DADOS -->
+                    <div id="etapa-2" class="hidden form-etapa etapa-animada">
+                        <div class="grid-2">
+                            <div>
+                                <label for="razao" class="field-label" id="razao-label">Razão social *</label>
+                                <input type="text" id="razao" name="razao" class="input-base" required>
+                                <p class="helper" id="razao-helper"></p>
+                            </div>
+                            <div>
+                                <label for="fantasia" class="field-label" id="fantasia-label">Nome fantasia</label>
+                                <input type="text" id="fantasia" name="fantasia" class="input-base">
+                                <p class="helper" id="fantasia-helper">Como seu estabelecimento é conhecido</p>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <label for="email" class="field-label">E-mail *</label>
+                                <input type="email" id="email" name="email" class="input-base"
+                                       placeholder="contato@seunegocio.com.br"
+                                       autocomplete="email" required>
+                                <p class="helper" id="email-helper"></p>
+                                <div id="email-sugestao-wrap" class="hidden">
+                                    <button type="button" class="email-sugestao" id="email-sugestao">
+                                        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                                        <span id="email-sugestao-texto"></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="telefone" class="field-label">Telefone / WhatsApp *</label>
+                                <input type="tel" id="telefone" name="telefone" inputmode="numeric"
+                                       placeholder="(11) 99999-9999"
+                                       class="input-base"
+                                       autocomplete="tel" required>
+                                <p class="helper" id="telefone-helper"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid-3">
+                            <div>
+                                <label for="cep" class="field-label">CEP *</label>
+                                <input type="text" id="cep" name="cep" inputmode="numeric"
+                                       placeholder="00000-000"
+                                       class="input-base"
+                                       autocomplete="postal-code" required>
+                                <p class="helper" id="cep-helper"></p>
+                            </div>
+                            <div class="span-2">
+                                <label for="endereco" class="field-label">Endereço *</label>
+                                <input type="text" id="endereco" name="endereco" class="input-base"
+                                       placeholder="Rua, número, bairro"
+                                       autocomplete="street-address" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <label for="cidade" class="field-label">Cidade *</label>
+                                <input type="text" id="cidade" name="cidade" class="input-base"
+                                       autocomplete="address-level2" required>
+                            </div>
+                            <div>
+                                <label for="uf" class="field-label">UF *</label>
+                                <select id="uf" name="uf" class="input-base" required>
+                                    <option value="">Selecione</option>
+                                    <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                                    <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                                    <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                                    <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                                    <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                                    <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                                    <option>SP</option><option>SE</option><option>TO</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-voltar-2" class="btn-ghost">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="button" id="btn-avancar-2" class="btn-primary" style="flex:1;">
+                                Continuar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 3 — ACESSO -->
+                    <div id="etapa-3" class="hidden form-etapa etapa-animada">
+                        <div class="info-box azul">
+                            <div class="info-row">
+                                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                                <div>
+                                    <p class="titulo">Quase lá!</p>
+                                    <p class="sub">Crie sua senha de acesso. Você vai usá-la para entrar no app e acompanhar suas coletas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="senha" class="field-label">Senha *</label>
+                            <div class="input-wrap">
+                                <input type="password" id="senha" name="senha" class="input-base"
+                                       placeholder="Mínimo 8 caracteres"
+                                       autocomplete="new-password" required minlength="8"
+                                       style="padding-right:48px;">
+                                <button type="button" id="toggle-senha" class="input-right"
+                                        aria-label="Mostrar ou ocultar senha"
+                                        style="cursor:pointer;background:none;border:none;padding:8px;min-height:44px;">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="forca-wrap" aria-hidden="true">
+                                <div class="forca-bg">
+                                    <div class="forca-barra" id="forca-barra"></div>
+                                </div>
+                                <span class="forca-texto" id="forca-texto">—</span>
+                            </div>
+                            <p class="helper" id="senha-helper"></p>
+                        </div>
+
+                        <div>
+                            <label for="senha2" class="field-label">Confirmar senha *</label>
+                            <input type="password" id="senha2" name="senha2" class="input-base"
+                                   placeholder="Digite novamente"
+                                   autocomplete="new-password" required>
+                            <p class="helper" id="senha2-helper"></p>
+                        </div>
+
+                        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;min-height:44px;">
+                            <input type="checkbox" id="termos" required
+                                   style="margin-top:4px;width:18px;height:18px;accent-color:var(--azul);flex-shrink:0;">
+                            <span style="font-size:12px;color:#475569;font-weight:500;line-height:1.6;">
+                                Li e aceito os
+                                <a href="#" style="color:var(--azul);font-weight:700;text-decoration:none;">Termos de Uso</a>
+                                e a
+                                <a href="#" style="color:var(--azul);font-weight:700;text-decoration:none;">Política de Privacidade</a>
+                                do Coleta Express.
+                            </span>
+                        </label>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-voltar-3" class="btn-ghost">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="button" id="btn-avancar-3" class="btn-primary" style="flex:1;">
+                                Continuar para dados bancários <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 4 — DADOS BANCÁRIOS -->
+                    <div id="etapa-4" class="hidden form-etapa etapa-animada">
+                        <div class="info-box verde">
+                            <div class="info-row">
+                                <i class="fas fa-money-bill-transfer" aria-hidden="true"></i>
+                                <div>
+                                    <p class="titulo">Onde você quer receber?</p>
+                                    <p class="sub">Informe os dados da conta onde os valores das coletas serão depositados.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="field-label">Banco recebedor *</label>
+                            <div class="input-wrap">
+                                <button type="button" id="btn-buscar-banco" class="input-base"
+                                        style="text-align:left;display:flex;align-items:center;justify-content:space-between;cursor:pointer;"
+                                        aria-haspopup="listbox" aria-expanded="false">
+                                    <span id="banco-selecionado-texto" style="color:#94a3b8;font-weight:500;">
+                                        Selecione o banco...
+                                    </span>
+                                    <i class="fas fa-chevron-down" style="color:#94a3b8;font-size:12px;" aria-hidden="true"></i>
+                                </button>
+                                <div id="banco-dropdown" class="hidden bank-dropdown">
+                                    <div class="bank-dropdown-busca">
+                                        <input type="text" id="banco-busca" placeholder="Buscar banco...">
+                                    </div>
+                                    <div id="banco-lista" class="bank-lista" role="listbox"></div>
+                                </div>
+                            </div>
+                            <p class="helper" id="banco-helper">Digite ou selecione o banco</p>
+                        </div>
+
+                        <div id="banco-preview" class="hidden info-box azul">
+                            <div class="info-row">
+                                <i class="fas fa-university" aria-hidden="true"></i>
+                                <div style="flex:1;">
+                                    <p class="sub" style="text-transform:uppercase;letter-spacing:.5px;">Banco selecionado</p>
+                                    <p class="titulo" id="banco-preview-texto"></p>
+                                </div>
+                                <i class="fas fa-circle-check" style="color:#16a34a;" aria-hidden="true"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="field-label">Tipo de conta *</label>
+                            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                                <label class="bank-option" data-tipo="corrente">
+                                    <input type="radio" name="tipo_conta" value="corrente" required>
+                                    <span>Corrente</span>
+                                </label>
+                                <label class="bank-option" data-tipo="poupanca">
+                                    <input type="radio" name="tipo_conta" value="poupanca">
+                                    <span>Poupança</span>
+                                </label>
+                                <label class="bank-option" data-tipo="pagamento">
+                                    <input type="radio" name="tipo_conta" value="pagamento">
+                                    <span>Pagamento</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <label for="agencia" class="field-label">Agência *</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-hashtag input-icon" aria-hidden="true"></i>
+                                    <input type="text" id="agencia" name="agencia" inputmode="numeric"
+                                           placeholder="0000"
+                                           class="input-base com-icone" maxlength="6" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="conta" class="field-label">Conta *</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-wallet input-icon" aria-hidden="true"></i>
+                                    <input type="text" id="conta" name="conta" inputmode="numeric"
+                                           placeholder="00000-0"
+                                           class="input-base com-icone" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <label for="titular" class="field-label">Titular da conta *</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                                    <input type="text" id="titular" name="titular" class="input-base com-icone"
+                                           placeholder="Nome completo ou razão social" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="cpf_titular" class="field-label">CPF / CNPJ do titular *</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-id-card input-icon" aria-hidden="true"></i>
+                                    <input type="text" id="cpf_titular" name="cpf_titular" inputmode="numeric"
+                                           placeholder="000.000.000-00"
+                                           class="input-base com-icone" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-voltar-4" class="btn-ghost">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="button" id="btn-avancar-4" class="btn-primary" style="flex:1;">
+                                Continuar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 5 — BOAS-VINDAS -->
+                    <div id="etapa-5" class="hidden form-etapa etapa-animada">
+                        <div class="welcome-screen">
+
+                            <div class="welcome-check">
+                                <i class="fas fa-check" aria-hidden="true"></i>
+                            </div>
+
+                            <div class="tipo-badge" id="tipo-badge">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <span id="tipo-badge-texto">Cadastro válido</span>
+                            </div>
+
+                            <h2 class="welcome-title">
+                                <span class="grad">Parabéns!</span><br>
+                                Boas-vindas ao Coleta Express
+                            </h2>
+
+                            <div class="falta-enviar-badge">
+                                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                                Falta enviar — 1 passo
+                            </div>
+
+                            <p class="welcome-sub">
+                                Seu cadastro foi <b>pré-aprovado</b>. Veja abaixo as empresas que serão <b>agregadas ao seu ponto de coleta</b>:
+                            </p>
+
+                            <div class="cta-topo">
+                                <p class="cta-topo-titulo">
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                    Falta apenas revisar e enviar!
+                                </p>
+                                <p class="cta-topo-sub">
+                                    Toque no botão verde abaixo para conferir seus dados e enviar o cadastro pelo WhatsApp.
+                                </p>
+                                <button type="button" id="btn-avancar-5" class="btn-primary">
+                                    <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                                    Revisar e enviar cadastro
+                                </button>
+                                <button type="button" id="btn-voltar-5" class="btn-voltar-topo">
+                                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar e editar
+                                </button>
+                            </div>
+
+                            <div class="empresas-agregadas">
+                                <p class="empresas-titulo">
+                                    <i class="fas fa-handshake" aria-hidden="true"></i>
+                                    Empresas agregadas ao seu ponto
+                                </p>
+                                <div class="empresas-grid">
+                                    <div class="empresa-card correios">
+                                        <img src="https://e3ba6e8732e83984.cdn.gocache.net/uploads/image/file/404912/regular_correios-logo-2.png"
+                                             alt="Correios" class="empresa-logo"
+                                             loading="lazy" width="80" height="40"
+                                             onerror="this.style.display='none'">
+                                        <span class="empresa-nome">Correios</span>
+                                    </div>
+                                    <div class="empresa-card shopee">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU62I8oW7qn_lRJyNsy2aFT5sWMzrEQTyMfJja0jOKMw&s=10"
+                                             alt="Shopee" class="empresa-logo"
+                                             loading="lazy" width="80" height="40"
+                                             onerror="this.style.display='none'">
+                                        <span class="empresa-nome">Shopee</span>
+                                    </div>
+                                    <div class="empresa-card ml">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj3lwcMpYJWTliXpE567_HHZIyc1iPZbmquBmj9wpUBg&s=10"
+                                             alt="Mercado Livre" class="empresa-logo"
+                                             loading="lazy" width="80" height="40"
+                                             onerror="this.style.display='none'">
+                                        <span class="empresa-nome">Mercado Livre</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="welcome-beneficios">
+                                <div class="welcome-beneficio">
+                                    <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                                    <p>
+                                        Ganhos de R$ 6 mil a R$ 14 mil
+                                        <span>Com o giro de pessoas no seu ponto de coleta</span>
+                                    </p>
+                                </div>
+                                <div class="welcome-beneficio">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                    <p>
+                                        Análise em até 24h
+                                        <span>Nossa equipe entra em contato pelo WhatsApp</span>
+                                    </p>
+                                </div>
+                                <div class="welcome-beneficio">
+                                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                                    <p>
+                                        100% seguro
+                                        <span>Seus dados são tratados conforme a LGPD</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ETAPA 6 — REVISÃO -->
+                    <div id="etapa-6" class="hidden form-etapa etapa-animada">
+                        <div class="info-box amarelo">
+                            <div class="info-row">
+                                <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                                <div>
+                                    <p class="titulo">Revise seus dados</p>
+                                    <p class="sub">Confira tudo antes de enviar. Você pode editar qualquer bloco.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="resumo-container"></div>
+
+                        <div class="info-box">
+                            <div class="info-row">
+                                <i class="fas fa-lock" aria-hidden="true" style="color:#475569;"></i>
+                                <p class="sub" style="color:#475569;">
+                                    Ao finalizar, seus dados serão enviados via WhatsApp para nossa equipe de análise.
+                                    Tratamos suas informações conforme a <b>LGPD</b>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-voltar-6" class="btn-ghost">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
+                            </button>
+                            <button type="submit" id="btn-enviar" class="btn-primary" style="flex:1;">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Finalizar e enviar
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="selos">
+                <div class="selo">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <p>Dados criptografados</p>
+                </div>
+                <div class="selo">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    <p>Análise em 24h</p>
+                </div>
+                <div class="selo">
+                    <i class="fas fa-headset" aria-hidden="true"></i>
+                    <p>Suporte dedicado</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Seus dados são usados apenas para validação do cadastro e contato comercial. Não compartilhamos com terceiros.</p>
+        <div class="copy">&copy; 2026 Tecnologia Logística Independente</div>
+    </footer>
+
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20o%20cadastro"
+       target="_blank" rel="noopener noreferrer"
+       class="whatsapp-float"
+       aria-label="Falar com suporte pelo WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <i class="fas fa-check-circle" id="toast-icon" aria-hidden="true"></i>
+        <span id="toast-msg">Feito!</span>
+    </div>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <script>
+        // ============================================================
+        // CONFIGURAÇÃO
+        // ============================================================
+        const WHATSAPP_NUMERO = '5511999999999';
+        const API_CNPJ = 'https://api.cnpja.com.br/office/';
+        const API_CEP  = 'https://brasilapi.com.br/api/cep/v1/';
+        const API_BANCOS = 'https://brasilapi.com.br/api/banks/v1';
+        const STORAGE_KEY = 'coleta_express_cadastro_v4';
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const somenteDigitos = v => (v || '').replace(/\D/g, '');
+
+        const mascaraCNPJ = v => {
+            v = somenteDigitos(v).slice(0, 14);
+            return v.replace(/^(\d{2})(\d)/, '$1.$2')
+                    .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                    .replace(/\.(\d{3})(\d)/, '.$1/$2')
+                    .replace(/(\d{4})(\d)/, '$1-$2');
+        };
+        const mascaraCPF = v => {
+            v = somenteDigitos(v).slice(0, 11);
+            return v.replace(/^(\d{3})(\d)/, '$1.$2')
+                    .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+                    .replace(/\.(\d{3})(\d)/, '.$1-$2');
+        };
+        const mascaraDoc = v => {
+            v = somenteDigitos(v);
+            if (v.length <= 11) return mascaraCPF(v);
+            return mascaraCNPJ(v);
+        };
+        const mascaraTelefone = v => {
+            v = somenteDigitos(v).slice(0, 11);
+            if (v.length <= 10) return v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
+            return v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+        };
+        const mascaraCEP = v => {
+            v = somenteDigitos(v).slice(0, 8);
+            return v.replace(/^(\d{5})(\d)/, '$1-$2');
+        };
+        const mascaraConta = v => {
+            v = somenteDigitos(v).slice(0, 12);
+            if (v.length <= 6) return v;
+            return v.slice(0, -1) + '-' + v.slice(-1);
+        };
+
+        const validaCNPJ = cnpj => {
+            cnpj = somenteDigitos(cnpj);
+            if (cnpj.length !== 14) return false;
+            if (/^(\d)\1{13}$/.test(cnpj)) return false;
+            const calc = base => {
+                let peso = base.length - 7, soma = 0;
+                for (let i = 0; i < base.length; i++) {
+                    soma += parseInt(base[i]) * peso--;
+                    if (peso < 2) peso = 9;
+                }
+                const resto = soma % 11;
+                return resto < 2 ? 0 : 11 - resto;
+            };
+            const b1 = cnpj.slice(0, 12);
+            const d1 = calc(b1);
+            const b2 = cnpj.slice(0, 12) + d1;
+            const d2 = calc(b2);
+            return cnpj === b2 + d2;
+        };
+        const validaCPF = cpf => {
+            cpf = somenteDigitos(cpf);
+            if (cpf.length !== 11) return false;
+            if (/^(\d)\1{10}$/.test(cpf)) return false;
+            let soma = 0;
+            for (let i = 0; i < 9; i++) soma += parseInt(cpf[i]) * (10 - i);
+            let d1 = (soma * 10) % 11;
+            if (d1 === 10) d1 = 0;
+            if (d1 !== parseInt(cpf[9])) return false;
+            soma = 0;
+            for (let i = 0; i < 10; i++) soma += parseInt(cpf[i]) * (11 - i);
+            let d2 = (soma * 10) % 11;
+            if (d2 === 10) d2 = 0;
+            return d2 === parseInt(cpf[10]);
+        };
+        const validaEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+        const validaTelefone = t => { const d = somenteDigitos(t); return d.length === 10 || d.length === 11; };
+
+        // ============================================================
+        // FETCH COM TIMEOUT
+        // ============================================================
+        async function fetchComTimeout(url, ms = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try {
+                const res = await fetch(url, {
+                    signal: controller.signal,
+                    cache: 'no-store',
+                    mode: 'cors',
+                    headers: { 'Accept': 'application/json' }
+                });
+                clearTimeout(timer);
+                return res;
+            } catch (err) {
+                clearTimeout(timer);
+                throw err;
+            }
+        }
+
+        // ============================================================
+        // CONSULTA CNPJ — APENAS CNPJá
+        // ============================================================
+        async function consultarCNPJ(cnpj, aoProgresso) {
+            aoProgresso && aoProgresso('Consultando dados na Receita...');
+            const res = await fetchComTimeout(API_CNPJ + cnpj, 8000);
+            if (!res.ok) throw new Error('CNPJ não encontrado');
+            const data = await res.json();
+
+            if (!data || !data.company || !data.company.name) {
+                throw new Error('Dados inválidos da Receita');
+            }
+
+            return {
+                fonte: 'CNPJá',
+                razao_social: data.company.name || '',
+                nome_fantasia: data.alias || '',
+                logradouro: (data.address && data.address.street) || '',
+                numero: (data.address && data.address.number) || '',
+                bairro: (data.address && data.address.district) || '',
+                municipio: (data.address && data.address.city) || '',
+                uf: (data.address && data.address.state) || '',
+                cep: somenteDigitos((data.address && data.address.zip) || ''),
+                cnae_fiscal_descricao: (data.mainActivity && data.mainActivity.text) || '',
+                descricao_situacao_cadastral: (data.status && data.status.text) || '',
+                opcao_pelo_mei: false
+            };
+        }
+
+        // ============================================================
+        // ESTADO GLOBAL
+        // ============================================================
+        let tipoDocumento = null;
+        let cnpjValido = false;
+        let cpfValido = false;
+        let dadosEmpresa = null;
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        let toastTimer;
+        function mostrarToast(msg, tipo = 'ok') {
+            const toast = $('toast'), msgEl = $('toast-msg'), iconEl = $('toast-icon');
+            clearTimeout(toastTimer);
+            msgEl.textContent = msg;
+            toast.classList.remove('erro', 'ok');
+            toast.classList.add(tipo, 'ativo');
+            iconEl.className = tipo === 'erro'
+                ? 'fas fa-exclamation-circle'
+                : 'fas fa-check-circle';
+            toastTimer = setTimeout(() => toast.classList.remove('ativo'), 3000);
+        }
+
+        // ============================================================
+        // CONTADOR
+        // ============================================================
+        let contadorAtual = 1247;
+        const contadorEl = $('contador-cadastros');
+        function animarContador() {
+            const alvo = contadorAtual + Math.floor(Math.random() * 3) + 1;
+            const passo = (alvo - contadorAtual) / 30;
+            const timer = setInterval(() => {
+                contadorAtual += passo;
+                if (contadorAtual >= alvo) {
+                    contadorAtual = alvo;
+                    clearInterval(timer);
+                }
+                contadorEl.textContent = Math.round(contadorAtual).toLocaleString('pt-BR');
+            }, 50);
+        }
+        animarContador();
+        setInterval(animarContador, 8000);
+
+        // ============================================================
+        // PASSOS + PROGRESSO
+        // ============================================================
+        const etapas = {
+            1: $('etapa-1'), 2: $('etapa-2'), 3: $('etapa-3'),
+            4: $('etapa-4'), 5: $('etapa-5'), 6: $('etapa-6')
+        };
+        const steps = document.querySelectorAll('.step');
+        const progressoBarra = $('progresso-barra');
+        const progressoTexto = $('progresso-texto');
+
+        function irParaEtapa(n, scroll = true) {
+            Object.values(etapas).forEach(e => e.classList.add('hidden'));
+            const alvo = etapas[n];
+            alvo.classList.remove('hidden');
+            alvo.classList.remove('etapa-animada');
+            void alvo.offsetWidth;
+            alvo.classList.add('etapa-animada');
+
+            steps.forEach(s => {
+                const num = parseInt(s.dataset.step);
+                s.classList.remove('ativo', 'feito');
+                if (num < n) s.classList.add('feito');
+                if (num === n) s.classList.add('ativo');
+            });
+
+            const pct = Math.round((n / 6) * 100);
+            progressoBarra.style.width = pct + '%';
+            progressoTexto.textContent = `Etapa ${n} de 6 · ${pct}%`;
+
+            if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (n === 5) prepararBoasVindas();
+            if (n === 6) montarResumo();
+        }
+
+        // ============================================================
+        // SALVAMENTO AUTOMÁTICO (agora salva dados da empresa e tipo)
+        // ============================================================
+        function salvarProgresso() {
+            try {
+                const dados = {
+                    documento: $('documento').value,
+                    tipoDocumento: tipoDocumento,
+                    cnpjValido: cnpjValido,
+                    cpfValido: cpfValido,
+                    dadosEmpresa: dadosEmpresa,
+                    razao: $('razao').value,
+                    fantasia: $('fantasia').value,
+                    email: $('email').value,
+                    telefone: $('telefone').value,
+                    cep: $('cep').value,
+                    endereco: $('endereco').value,
+                    cidade: $('cidade').value,
+                    uf: $('uf').value,
+                    agencia: $('agencia').value,
+                    conta: $('conta').value,
+                    titular: $('titular').value,
+                    cpf_titular: $('cpf_titular').value,
+                    banco: bancoSelecionado,
+                    tipo_conta: document.querySelector('input[name="tipo_conta"]:checked')?.value || ''
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // VERIFICA SE PODE PULAR PARA ETAPA 5
+        // ============================================================
+        function podeIrParaEtapa5(d) {
+            if (!d) return false;
+
+            // Documento válido
+            const docOk = (d.tipoDocumento === 'cnpj' && d.cnpjValido) ||
+                          (d.tipoDocumento === 'cpf' && d.cpfValido);
+            if (!docOk) return false;
+
+            // Dados pessoais completos
+            if (!d.razao || !d.razao.trim()) return false;
+            if (!d.email || !validaEmail(d.email)) return false;
+            if (!d.telefone || !validaTelefone(d.telefone)) return false;
+            if (!d.cep || !d.endereco || !d.cidade || !d.uf) return false;
+
+            // Dados bancários completos
+            if (!d.banco || !d.banco.code) return false;
+            if (!d.tipo_conta) return false;
+            if (!d.agencia || !d.conta || !d.titular || !d.cpf_titular) return false;
+
+            // CPF/CNPJ do titular válido
+            const dig = somenteDigitos(d.cpf_titular);
+            const cpOk = dig.length === 11 ? validaCPF(dig) : validaCNPJ(dig);
+            if (!cpOk) return false;
+
+            return true;
+        }
+
+        // ============================================================
+        // ATUALIZA UI DO DOCUMENTO (restaura estado visual)
+        // ============================================================
+        function atualizarUIDocumento() {
+            if (tipoDocumento === 'cnpj' && dadosEmpresa) {
+                inputDoc.classList.add('ok');
+                inputDoc.classList.remove('erro');
+                helperDoc.textContent = 'CNPJ válido! Dados carregados.';
+                helperDoc.className = 'helper ok';
+                statusDoc.innerHTML = '<i class="fas fa-circle-check" style="color:#22c55e;"></i>';
+
+                $('info-razao').textContent = dadosEmpresa.razao_social || '—';
+                $('info-fantasia').textContent = dadosEmpresa.nome_fantasia || 'Sem nome fantasia';
+                const end = [dadosEmpresa.logradouro, dadosEmpresa.numero, dadosEmpresa.bairro, dadosEmpresa.municipio, dadosEmpresa.uf, dadosEmpresa.cep]
+                    .filter(Boolean).join(', ');
+                $('info-endereco').textContent = end || '—';
+                $('info-cnae').textContent = dadosEmpresa.cnae_fiscal_descricao || 'CNAE não informado';
+                $('info-situacao').textContent = dadosEmpresa.descricao_situacao_cadastral || 'Situação não informada';
+
+                dadosCNPJ.classList.remove('hidden');
+                dadosCPF.classList.add('hidden');
+                btnConsultar.classList.add('hidden');
+            } else if (tipoDocumento === 'cpf' && cpfValido) {
+                inputDoc.classList.add('ok');
+                inputDoc.classList.remove('erro');
+                helperDoc.textContent = 'CPF válido! Continue para os próximos passos.';
+                helperDoc.className = 'helper ok';
+                statusDoc.innerHTML = '<i class="fas fa-circle-check" style="color:#22c55e;"></i>';
+
+                $('cpf-info-titulo').textContent = 'CPF válido';
+                $('cpf-info-sub').textContent = 'Você poderá preencher seus dados na próxima etapa';
+
+                dadosCPF.classList.remove('hidden');
+                dadosCNPJ.classList.add('hidden');
+                btnConsultar.classList.add('hidden');
+            }
+            btnAvancar1.disabled = false;
+        }
+
+        // ============================================================
+        // CARREGAR PROGRESSO (com restauração inteligente)
+        // ============================================================
+        function carregarProgresso() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+
+                // Restaura campos básicos
+                if (d.documento) $('documento').value = d.documento;
+                if (d.razao) $('razao').value = d.razao;
+                if (d.fantasia) $('fantasia').value = d.fantasia;
+                if (d.email) $('email').value = d.email;
+                if (d.telefone) $('telefone').value = d.telefone;
+                if (d.cep) $('cep').value = d.cep;
+                if (d.endereco) $('endereco').value = d.endereco;
+                if (d.cidade) $('cidade').value = d.cidade;
+                if (d.uf) $('uf').value = d.uf;
+                if (d.agencia) $('agencia').value = d.agencia;
+                if (d.conta) $('conta').value = d.conta;
+                if (d.titular) $('titular').value = d.titular;
+                if (d.cpf_titular) $('cpf_titular').value = d.cpf_titular;
+
+                // Restaura estado do documento
+                if (d.tipoDocumento) tipoDocumento = d.tipoDocumento;
+                if (d.cnpjValido) cnpjValido = d.cnpjValido;
+                if (d.cpfValido) cpfValido = d.cpfValido;
+                if (d.dadosEmpresa) dadosEmpresa = d.dadosEmpresa;
+
+                // Restaura banco
+                if (d.banco && d.banco.code) {
+                    bancoSelecionado = d.banco;
+                    const txt = $('banco-selecionado-texto');
+                    txt.textContent = `${d.banco.code} — ${d.banco.name}`;
+                    txt.style.color = '#0f172a';
+                    txt.style.fontWeight = '600';
+                    $('banco-preview').classList.remove('hidden');
+                    $('banco-preview-texto').textContent = `${d.banco.code} — ${d.banco.name}`;
+                    bancoHelper.textContent = 'Banco selecionado';
+                    bancoHelper.className = 'helper ok';
+                }
+
+                // Restaura tipo de conta
+                if (d.tipo_conta) {
+                    const radio = document.querySelector(`input[name="tipo_conta"][value="${d.tipo_conta}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        radio.closest('.bank-option').classList.add('selecionado');
+                    }
+                }
+
+                // Atualiza labels conforme tipo
+                if (tipoDocumento === 'cpf') {
+                    $('razao-label').textContent = 'Nome completo *';
+                    $('fantasia-label').textContent = 'Nome do ponto de coleta';
+                    $('fantasia-helper').textContent = 'Como seu ponto será conhecido';
+                } else if (tipoDocumento === 'cnpj') {
+                    $('razao-label').textContent = 'Razão social *';
+                    $('fantasia-label').textContent = 'Nome fantasia';
+                    $('fantasia-helper').textContent = 'Como seu estabelecimento é conhecido';
+                }
+
+                // ✅ RESTAURAÇÃO INTELIGENTE: se tudo estiver completo, pula pra etapa 5
+                if (podeIrParaEtapa5(d)) {
+                    atualizarUIDocumento();
+                    // Pequeno delay para garantir que o DOM está pronto
+                    setTimeout(() => {
+                        irParaEtapa(5, false); // não faz scroll, já vai estar no topo
+                        mostrarToast('Bem-vindo de volta! Falta só enviar.', 'ok');
+                    }, 300);
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar progresso:', e);
+            }
+        }
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', salvarProgresso);
+            el.addEventListener('change', salvarProgresso);
+        });
+
+        // ============================================================
+        // ETAPA 1 — DOCUMENTO (CNPJ / MEI / CPF)
+        // ============================================================
+        const inputDoc = $('documento');
+        const helperDoc = $('doc-helper');
+        const statusDoc = $('doc-status');
+        const btnAvancar1 = $('btn-avancar-1');
+        const dadosCNPJ = $('dados-cnpj');
+        const dadosCPF = $('dados-cpf');
+        const btnConsultar = $('btn-consultar-cnpj');
+
+        function resetarEstadoDoc() {
+            tipoDocumento = null;
+            cnpjValido = false;
+            cpfValido = false;
+            dadosEmpresa = null;
+            dadosCNPJ.classList.add('hidden');
+            dadosCPF.classList.add('hidden');
+            btnAvancar1.disabled = true;
+            btnConsultar.classList.add('hidden');
+        }
+
+        function iniciarConsultaCNPJ(cnpj) {
+            if (!validaCNPJ(cnpj)) return;
+            inputDoc.classList.remove('erro');
+            inputDoc.classList.add('ok');
+            helperDoc.textContent = 'Consultando dados na Receita...';
+            helperDoc.className = 'helper';
+            statusDoc.innerHTML = '<span class="spinner" style="border-color:rgba(37,99,235,.3);border-top-color:#2563eb;"></span>';
+            btnConsultar.classList.add('hidden');
+            buscarCNPJ(cnpj);
+        }
+
+        inputDoc.addEventListener('input', e => {
+            e.target.value = mascaraDoc(e.target.value);
+            const dig = somenteDigitos(e.target.value);
+            resetarEstadoDoc();
+
+            if (dig.length === 0) {
+                inputDoc.classList.remove('erro', 'ok');
+                helperDoc.textContent = 'Digite o CNPJ (14 dígitos), CPF (11 dígitos) ou MEI. Detectamos automaticamente.';
+                helperDoc.className = 'helper';
+                statusDoc.innerHTML = '';
+                return;
+            }
+
+            if (dig.length === 11) {
+                tipoDocumento = 'cpf';
+                if (!validaCPF(dig)) {
+                    inputDoc.classList.add('erro');
+                    inputDoc.classList.remove('ok');
+                    helperDoc.textContent = 'CPF inválido. Verifique os dígitos.';
+                    helperDoc.className = 'helper erro';
+                    statusDoc.innerHTML = '<i class="fas fa-xmark" style="color:#ef4444;"></i>';
+                    return;
+                }
+                cpfValido = true;
+                inputDoc.classList.remove('erro');
+                inputDoc.classList.add('ok');
+                helperDoc.textContent = 'CPF válido! Continue para os próximos passos.';
+                helperDoc.className = 'helper ok';
+                statusDoc.innerHTML = '<i class="fas fa-circle-check" style="color:#22c55e;"></i>';
+                dadosCPF.classList.remove('hidden');
+                $('cpf-info-titulo').textContent = 'CPF válido';
+                $('cpf-info-sub').textContent = 'Você poderá preencher seus dados na próxima etapa';
+                btnAvancar1.disabled = false;
+                salvarProgresso();
+                return;
+            }
+
+            if (dig.length === 14) {
+                tipoDocumento = 'cnpj';
+                if (!validaCNPJ(dig)) {
+                    inputDoc.classList.add('erro');
+                    inputDoc.classList.remove('ok');
+                    helperDoc.textContent = 'CNPJ inválido. Verifique os dígitos.';
+                    helperDoc.className = 'helper erro';
+                    statusDoc.innerHTML = '<i class="fas fa-xmark" style="color:#ef4444;"></i>';
+                    return;
+                }
+                iniciarConsultaCNPJ(dig);
+                return;
+            }
+
+            inputDoc.classList.remove('erro', 'ok');
+            helperDoc.textContent = `Continue digitando... (${dig.length} dígitos)`;
+            helperDoc.className = 'helper';
+            statusDoc.innerHTML = '';
+        });
+
+        inputDoc.addEventListener('blur', () => {
+            const dig = somenteDigitos(inputDoc.value);
+            if (dig.length === 14 && validaCNPJ(dig) && !cnpjValido) {
+                iniciarConsultaCNPJ(dig);
+            }
+        });
+
+        btnConsultar.addEventListener('click', () => {
+            const dig = somenteDigitos(inputDoc.value);
+            if (dig.length === 14 && validaCNPJ(dig)) {
+                iniciarConsultaCNPJ(dig);
+            } else {
+                mostrarToast('Digite um CNPJ válido primeiro', 'erro');
+            }
+        });
+
+        async function buscarCNPJ(cnpj) {
+            try {
+                const data = await consultarCNPJ(cnpj, msg => {
+                    helperDoc.textContent = msg;
+                    helperDoc.className = 'helper';
+                });
+
+                dadosEmpresa = data;
+                cnpjValido = true;
+
+                $('info-razao').textContent = data.razao_social || '—';
+                $('info-fantasia').textContent = data.nome_fantasia || 'Sem nome fantasia';
+                const end = [data.logradouro, data.numero, data.bairro, data.municipio, data.uf, data.cep]
+                    .filter(Boolean).join(', ');
+                $('info-endereco').textContent = end || '—';
+                $('info-cnae').textContent = data.cnae_fiscal_descricao || 'CNAE não informado';
+                $('info-situacao').textContent = data.descricao_situacao_cadastral || 'Situação não informada';
+
+                dadosCNPJ.classList.remove('hidden');
+                helperDoc.textContent = 'CNPJ válido! Dados carregados.';
+                helperDoc.className = 'helper ok';
+                statusDoc.innerHTML = '<i class="fas fa-circle-check" style="color:#22c55e;"></i>';
+                btnAvancar1.disabled = false;
+                btnConsultar.classList.add('hidden');
+                salvarProgresso();
+            } catch (err) {
+                console.error('[CNPJ] Erro:', err);
+                cnpjValido = false;
+                btnAvancar1.disabled = true;
+                inputDoc.classList.add('erro');
+                inputDoc.classList.remove('ok');
+                helperDoc.textContent = 'Não foi possível consultar o CNPJ. Tente novamente.';
+                helperDoc.className = 'helper erro';
+                statusDoc.innerHTML = '<i class="fas fa-xmark" style="color:#ef4444;"></i>';
+                btnConsultar.classList.remove('hidden');
+                btnConsultar.disabled = false;
+            }
+        }
+
+        btnAvancar1.addEventListener('click', () => {
+            if (!tipoDocumento) return;
+
+            if (tipoDocumento === 'cpf') {
+                $('razao-label').textContent = 'Nome completo *';
+                $('fantasia-label').textContent = 'Nome do ponto de coleta';
+                $('fantasia-helper').textContent = 'Como seu ponto será conhecido';
+                $('razao').placeholder = 'Seu nome completo';
+                $('fantasia').placeholder = 'Ex.: Ponto do Zé';
+            } else {
+                $('razao-label').textContent = 'Razão social *';
+                $('fantasia-label').textContent = 'Nome fantasia';
+                $('fantasia-helper').textContent = 'Como seu estabelecimento é conhecido';
+                $('razao').placeholder = '';
+                $('fantasia').placeholder = '';
+
+                if (dadosEmpresa) {
+                    $('razao').value = dadosEmpresa.razao_social || '';
+                    $('fantasia').value = dadosEmpresa.nome_fantasia || '';
+                    $('cep').value = mascaraCEP(dadosEmpresa.cep || '');
+                    $('endereco').value = [dadosEmpresa.logradouro, dadosEmpresa.numero, dadosEmpresa.bairro]
+                        .filter(Boolean).join(', ');
+                    $('cidade').value = dadosEmpresa.municipio || '';
+                    $('uf').value = dadosEmpresa.uf || '';
+                }
+            }
+
+            irParaEtapa(2);
+        });
+
+        // ============================================================
+        // ETAPA 2 — DADOS
+        // ============================================================
+        const inputEmail = $('email');
+        const helperEmail = $('email-helper');
+        const inputTelefone = $('telefone');
+        const helperTelefone = $('telefone-helper');
+        const inputCEP = $('cep');
+        const helperCEP = $('cep-helper');
+        const btnAvancar2 = $('btn-avancar-2');
+
+        const DOMINIOS_COMUNS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'uol.com.br', 'bol.com.br'];
+        function levenshtein(a, b) {
+            const m = Array.from({ length: a.length + 1 }, (_, i) =>
+                Array.from({ length: b.length + 1 }, (_, j) => j === 0 ? i : i + 1));
+            for (let i = 1; i <= a.length; i++)
+                for (let j = 1; j <= b.length; j++)
+                    m[i][j] = a[i-1] === b[j-1] ? m[i-1][j-1] : Math.min(m[i-1][j], m[i][j-1], m[i-1][j-1]) + 1;
+            return m[a.length][b.length];
+        }
+
+        inputEmail.addEventListener('blur', () => {
+            const v = inputEmail.value.trim();
+            if (!v) return;
+            if (validaEmail(v)) {
+                inputEmail.classList.add('ok');
+                inputEmail.classList.remove('erro');
+                helperEmail.textContent = '';
+                helperEmail.className = 'helper';
+
+                const [local, dominio] = v.split('@');
+                const sugWrap = $('email-sugestao-wrap');
+                const sug = DOMINIOS_COMUNS.find(d => d !== dominio && levenshtein(d, dominio) <= 2);
+                if (sug) {
+                    $('email-sugestao-texto').textContent = `Você quis dizer ${local}@${sug}?`;
+                    $('email-sugestao').onclick = () => {
+                        inputEmail.value = `${local}@${sug}`;
+                        sugWrap.classList.add('hidden');
+                        inputEmail.classList.add('ok');
+                    };
+                    sugWrap.classList.remove('hidden');
+                } else {
+                    sugWrap.classList.add('hidden');
+                }
+            } else {
+                inputEmail.classList.add('erro');
+                inputEmail.classList.remove('ok');
+                helperEmail.textContent = 'E-mail inválido';
+                helperEmail.className = 'helper erro';
+                $('email-sugestao-wrap').classList.add('hidden');
+            }
+        });
+
+        inputTelefone.addEventListener('input', e => {
+            e.target.value = mascaraTelefone(e.target.value);
+            const d = somenteDigitos(e.target.value);
+            if (d.length === 0) {
+                helperTelefone.textContent = '';
+                inputTelefone.classList.remove('ok', 'erro');
+                return;
+            }
+            if (validaTelefone(d)) {
+                inputTelefone.classList.add('ok');
+                inputTelefone.classList.remove('erro');
+                helperTelefone.textContent = '';
+            } else {
+                inputTelefone.classList.remove('ok');
+                helperTelefone.textContent = 'Digite DDD + número';
+            }
+        });
+
+        let cepTimeout;
+        inputCEP.addEventListener('input', e => {
+            e.target.value = mascaraCEP(e.target.value);
+            const cep = somenteDigitos(e.target.value);
+            clearTimeout(cepTimeout);
+            if (cep.length !== 8) return;
+            cepTimeout = setTimeout(async () => {
+                try {
+                    const res = await fetchComTimeout(API_CEP + cep, 6000);
+                    if (!res.ok) throw new Error();
+                    const data = await res.json();
+                    $('endereco').value = [data.street, '', data.neighborhood].filter(Boolean).join(', ');
+                    $('cidade').value = data.city || '';
+                    $('uf').value = data.state || '';
+                    inputCEP.classList.add('ok');
+                    inputCEP.classList.remove('erro');
+                    helperCEP.textContent = 'Endereço preenchido automaticamente';
+                    helperCEP.className = 'helper ok';
+                    ['endereco', 'cidade', 'uf'].forEach(id => {
+                        const el = $(id);
+                        el.classList.add('campo-preenchido');
+                        setTimeout(() => el.classList.remove('campo-preenchido'), 700);
+                    });
+                } catch {
+                    inputCEP.classList.add('erro');
+                    inputCEP.classList.remove('ok');
+                    helperCEP.textContent = 'CEP não encontrado';
+                    helperCEP.className = 'helper erro';
+                }
+            }, 400);
+        });
+
+        btnAvancar2.addEventListener('click', () => {
+            const obrig = ['razao', 'email', 'telefone', 'cep', 'endereco', 'cidade', 'uf'];
+            let ok = true;
+            obrig.forEach(id => {
+                const el = $(id);
+                if (!el.value.trim()) { el.classList.add('erro'); ok = false; }
+                else el.classList.remove('erro');
+            });
+            if (!validaEmail(inputEmail.value)) {
+                inputEmail.classList.add('erro');
+                helperEmail.textContent = 'E-mail inválido';
+                helperEmail.className = 'helper erro';
+                ok = false;
+            }
+            if (!validaTelefone(inputTelefone.value)) {
+                inputTelefone.classList.add('erro');
+                helperTelefone.textContent = 'Telefone inválido';
+                ok = false;
+            }
+            if (!ok) { mostrarToast('Preencha os campos obrigatórios', 'erro'); return; }
+            irParaEtapa(3);
+        });
+
+        $('btn-voltar-2').addEventListener('click', () => irParaEtapa(1));
+
+        // ============================================================
+        // ETAPA 3 — ACESSO
+        // ============================================================
+        const inputSenha = $('senha');
+        const inputSenha2 = $('senha2');
+        const helperSenha = $('senha-helper');
+        const helperSenha2 = $('senha2-helper');
+        const forcaBarra = $('forca-barra');
+        const forcaTexto = $('forca-texto');
+        const toggleSenha = $('toggle-senha');
+
+        toggleSenha.addEventListener('click', () => {
+            const tipo = inputSenha.type === 'password' ? 'text' : 'password';
+            inputSenha.type = tipo;
+            toggleSenha.innerHTML = tipo === 'password'
+                ? '<i class="fas fa-eye" aria-hidden="true"></i>'
+                : '<i class="fas fa-eye-slash" aria-hidden="true"></i>';
+        });
+
+        function forcaSenha(s) {
+            let score = 0;
+            if (s.length >= 8) score++;
+            if (s.length >= 12) score++;
+            if (/[a-z]/.test(s) && /[A-Z]/.test(s)) score++;
+            if (/\d/.test(s)) score++;
+            if (/[^a-zA-Z0-9]/.test(s)) score++;
+            return Math.min(score, 4);
+        }
+
+        inputSenha.addEventListener('input', () => {
+            const s = inputSenha.value;
+            const score = forcaSenha(s);
+            const cores = ['#ef4444', '#f59e0b', '#eab308', '#22c55e', '#16a34a'];
+            const textos = ['Muito fraca', 'Fraca', 'Média', 'Forte', 'Muito forte'];
+            const larguras = [10, 30, 55, 80, 100];
+            forcaBarra.style.width = larguras[score] + '%';
+            forcaBarra.style.background = cores[score];
+            forcaTexto.textContent = textos[score];
+            forcaTexto.style.color = cores[score];
+
+            if (s.length > 0 && s.length < 8) {
+                helperSenha.textContent = 'Mínimo 8 caracteres';
+                helperSenha.className = 'helper erro';
+                inputSenha.classList.add('erro');
+            } else if (s.length >= 8) {
+                helperSenha.textContent = 'Boa senha!';
+                helperSenha.className = 'helper ok';
+                inputSenha.classList.remove('erro');
+                inputSenha.classList.add('ok');
+            } else {
+                helperSenha.textContent = '';
+                inputSenha.classList.remove('erro', 'ok');
+            }
+        });
+
+        inputSenha2.addEventListener('input', () => {
+            if (inputSenha2.value === inputSenha.value && inputSenha2.value.length > 0) {
+                inputSenha2.classList.add('ok');
+                inputSenha2.classList.remove('erro');
+                helperSenha2.textContent = 'Senhas coincidem';
+                helperSenha2.className = 'helper ok';
+            } else if (inputSenha2.value.length > 0) {
+                inputSenha2.classList.add('erro');
+                inputSenha2.classList.remove('ok');
+                helperSenha2.textContent = 'As senhas não coincidem';
+                helperSenha2.className = 'helper erro';
+            } else {
+                inputSenha2.classList.remove('ok', 'erro');
+                helperSenha2.textContent = '';
+            }
+        });
+
+        $('btn-voltar-3').addEventListener('click', () => irParaEtapa(2));
+
+        $('btn-avancar-3').addEventListener('click', () => {
+            if (inputSenha.value.length < 8) { mostrarToast('Senha muito curta', 'erro'); return; }
+            if (inputSenha.value !== inputSenha2.value) { mostrarToast('Senhas não coincidem', 'erro'); return; }
+            if (!$('termos').checked) { mostrarToast('Aceite os termos', 'erro'); return; }
+            irParaEtapa(4);
+        });
+
+        // ============================================================
+        // ETAPA 4 — BANCOS
+        // ============================================================
+        const btnBuscarBanco = $('btn-buscar-banco');
+        const bancoDropdown = $('banco-dropdown');
+        const bancoBusca = $('banco-busca');
+        const bancoLista = $('banco-lista');
+        const bancoTexto = $('banco-selecionado-texto');
+        const bancoHelper = $('banco-helper');
+        const bancoPreview = $('banco-preview');
+        const bancoPreviewTexto = $('banco-preview-texto');
+        let bancosCache = [];
+        let bancoSelecionado = null;
+
+        btnBuscarBanco.addEventListener('click', async () => {
+            const aberto = !bancoDropdown.classList.contains('hidden');
+            if (aberto) {
+                bancoDropdown.classList.add('hidden');
+                btnBuscarBanco.setAttribute('aria-expanded', 'false');
+                return;
+            }
+            bancoDropdown.classList.remove('hidden');
+            btnBuscarBanco.setAttribute('aria-expanded', 'true');
+            bancoBusca.focus();
+            if (bancosCache.length === 0) {
+                bancoLista.innerHTML = '<div style="padding:16px;text-align:center;font-size:13px;color:#94a3b8;"><span class="spinner" style="border-color:rgba(37,99,235,.3);border-top-color:#2563eb;"></span> Carregando bancos...</div>';
+                try {
+                    const res = await fetchComTimeout(API_BANCOS, 8000);
+                    if (!res.ok) throw new Error();
+                    bancosCache = await res.json();
+                    bancosCache.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                    renderBancos('');
+                } catch {
+                    bancoLista.innerHTML = '<div style="padding:16px;text-align:center;font-size:13px;color:#ef4444;">Erro ao carregar bancos</div>';
+                }
+            } else {
+                renderBancos(bancoBusca.value);
+            }
+        });
+
+        function renderBancos(filtro) {
+            const f = (filtro || '').toLowerCase().trim();
+            const filtrados = bancosCache.filter(b =>
+                (b.name || '').toLowerCase().includes(f) ||
+                (b.code || '').toString().includes(f) ||
+                (b.fullName || '').toLowerCase().includes(f)
+            ).slice(0, 50);
+
+            if (filtrados.length === 0) {
+                bancoLista.innerHTML = '<div style="padding:16px;text-align:center;font-size:13px;color:#94a3b8;">Nenhum banco encontrado</div>';
+                return;
+            }
+
+            bancoLista.innerHTML = filtrados.map(b => `
+                <button type="button" class="bank-item"
+                        data-code="${b.code || ''}" data-name="${(b.name || '').replace(/"/g, '&quot;')}">
+                    <span class="codigo">${b.code || '—'}</span>
+                    <span class="nome">${b.name || 'Banco'}</span>
+                </button>
+            `).join('');
+
+            bancoLista.querySelectorAll('.bank-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    bancoSelecionado = { code: btn.dataset.code, name: btn.dataset.name };
+                    bancoTexto.textContent = `${bancoSelecionado.code} — ${bancoSelecionado.name}`;
+                    bancoTexto.style.color = '#0f172a';
+                    bancoTexto.style.fontWeight = '600';
+                    bancoDropdown.classList.add('hidden');
+                    btnBuscarBanco.setAttribute('aria-expanded', 'false');
+                    bancoHelper.textContent = 'Banco selecionado';
+                    bancoHelper.className = 'helper ok';
+                    bancoPreview.classList.remove('hidden');
+                    bancoPreviewTexto.textContent = `${bancoSelecionado.code} — ${bancoSelecionado.name}`;
+                    salvarProgresso();
+                });
+            });
+        }
+
+        bancoBusca.addEventListener('input', e => renderBancos(e.target.value));
+
+        document.addEventListener('click', e => {
+            if (!btnBuscarBanco.contains(e.target) && !bancoDropdown.contains(e.target)) {
+                bancoDropdown.classList.add('hidden');
+                btnBuscarBanco.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.querySelectorAll('.bank-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('.bank-option').forEach(o => o.classList.remove('selecionado'));
+                opt.classList.add('selecionado');
+                salvarProgresso();
+            });
+        });
+
+        $('agencia').addEventListener('input', e => {
+            e.target.value = somenteDigitos(e.target.value).slice(0, 6);
+        });
+        $('conta').addEventListener('input', e => {
+            e.target.value = mascaraConta(e.target.value);
+        });
+        $('cpf_titular').addEventListener('input', e => {
+            e.target.value = mascaraDoc(e.target.value);
+        });
+
+        $('btn-voltar-4').addEventListener('click', () => irParaEtapa(3));
+
+        $('btn-avancar-4').addEventListener('click', () => {
+            if (!bancoSelecionado) { mostrarToast('Selecione o banco', 'erro'); return; }
+            if (!document.querySelector('input[name="tipo_conta"]:checked')) {
+                mostrarToast('Selecione o tipo de conta', 'erro'); return;
+            }
+            const ag = $('agencia').value.trim();
+            const ct = $('conta').value.trim();
+            const ti = $('titular').value.trim();
+            const cp = $('cpf_titular').value.trim();
+            if (!ag || !ct || !ti || !cp) { mostrarToast('Preencha os dados bancários', 'erro'); return; }
+            const dig = somenteDigitos(cp);
+            const ok = dig.length === 11 ? validaCPF(dig) : validaCNPJ(dig);
+            if (!ok) {
+                mostrarToast('CPF/CNPJ do titular inválido', 'erro');
+                $('cpf_titular').classList.add('erro');
+                return;
+            }
+            irParaEtapa(5);
+        });
+
+        // ============================================================
+        // ETAPA 5 — BOAS-VINDAS
+        // ============================================================
+        function prepararBoasVindas() {
+            const badge = $('tipo-badge');
+            const badgeTexto = $('tipo-badge-texto');
+            badge.classList.remove('cpf', 'mei');
+
+            if (tipoDocumento === 'cnpj') {
+                const ehMei = dadosEmpresa && dadosEmpresa.opcao_pelo_mei;
+                if (ehMei) {
+                    badge.classList.add('mei');
+                    badgeTexto.textContent = 'MEI válido';
+                } else {
+                    badgeTexto.textContent = 'CNPJ válido';
+                }
+            } else if (tipoDocumento === 'cpf') {
+                badge.classList.add('cpf');
+                badgeTexto.textContent = 'CPF válido';
+            } else {
+                badgeTexto.textContent = 'Cadastro válido';
+            }
+        }
+
+        $('btn-voltar-5').addEventListener('click', () => irParaEtapa(4));
+        $('btn-avancar-5').addEventListener('click', () => irParaEtapa(6));
+
+        // ============================================================
+        // ETAPA 6 — RESUMO
+        // ============================================================
+        function montarResumo() {
+            const tipoLabel = {
+                corrente: 'Conta Corrente',
+                poupanca: 'Conta Poupança',
+                pagamento: 'Conta de Pagamento'
+            }[document.querySelector('input[name="tipo_conta"]:checked')?.value] || '—';
+
+            const tipoDocLabel = tipoDocumento === 'cpf' ? 'CPF' : (dadosEmpresa?.opcao_pelo_mei ? 'MEI' : 'CNPJ');
+            const labelEmpresa = tipoDocumento === 'cpf' ? 'Pessoa física' : 'Empresa';
+            const labelRazao = tipoDocumento === 'cpf' ? 'Nome completo' : 'Razão social';
+
+            $('resumo-container').innerHTML = `
+                <div class="resumo-bloco">
+                    <div class="titulo">
+                        <span><i class="fas fa-id-card" aria-hidden="true"></i> ${labelEmpresa}</span>
+                        <button type="button" class="editar" onclick="irParaEtapa(1)">Editar</button>
+                    </div>
+                    <p class="linha"><span>${tipoDocLabel}:</span> ${$('documento').value}</p>
+                    <p class="linha"><span>${labelRazao}:</span> ${$('razao').value}</p>
+                    <p class="linha"><span>${tipoDocumento === 'cpf' ? 'Ponto de coleta' : 'Nome fantasia'}:</span> ${$('fantasia').value || '(não informado)'}</p>
+                </div>
+                <div class="resumo-bloco">
+                    <div class="titulo">
+                        <span><i class="fas fa-user" aria-hidden="true"></i> Contato</span>
+                        <button type="button" class="editar" onclick="irParaEtapa(2)">Editar</button>
+                    </div>
+                    <p class="linha"><span>E-mail:</span> ${$('email').value}</p>
+                    <p class="linha"><span>Telefone:</span> ${$('telefone').value}</p>
+                </div>
+                <div class="resumo-bloco">
+                    <div class="titulo">
+                        <span><i class="fas fa-location-dot" aria-hidden="true"></i> Endereço</span>
+                        <button type="button" class="editar" onclick="irParaEtapa(2)">Editar</button>
+                    </div>
+                    <p class="linha">${$('endereco').value}</p>
+                    <p class="linha">${$('cidade').value} / ${$('uf').value} · CEP ${$('cep').value}</p>
+                </div>
+                <div class="resumo-bloco">
+                    <div class="titulo">
+                        <span><i class="fas fa-university" aria-hidden="true"></i> Banco</span>
+                        <button type="button" class="editar" onclick="irParaEtapa(4)">Editar</button>
+                    </div>
+                    <p class="linha"><span>Banco:</span> ${bancoSelecionado.code} — ${bancoSelecionado.name}</p>
+                    <p class="linha"><span>Tipo:</span> ${tipoLabel}</p>
+                    <p class="linha"><span>Agência:</span> ${$('agencia').value} · <span>Conta:</span> ${$('conta').value}</p>
+                    <p class="linha"><span>Titular:</span> ${$('titular').value}</p>
+                    <p class="linha"><span>CPF/CNPJ:</span> ${$('cpf_titular').value}</p>
+                </div>
+            `;
+        }
+
+        $('btn-voltar-6').addEventListener('click', () => irParaEtapa(5));
+
+        // ============================================================
+        // ENVIO → WHATSAPP
+        // ============================================================
+        const form = $('form-cadastro-el');
+        const btnEnviar = $('btn-enviar');
+
+        function montarMensagem(p) {
+            const tipoLabel = {
+                corrente: 'Conta Corrente',
+                poupanca: 'Conta Poupança',
+                pagamento: 'Conta de Pagamento'
+            }[p.tipo_conta] || p.tipo_conta;
+
+            const tipoDoc = p.tipo_documento === 'cpf' ? 'CPF' : (p.eh_mei ? 'MEI' : 'CNPJ');
+            const labelRazao = p.tipo_documento === 'cpf' ? 'Nome completo' : 'Razão social';
+            const labelFantasia = p.tipo_documento === 'cpf' ? 'Ponto de coleta' : 'Nome fantasia';
+
+            return [
+                `🏪 *NOVO CADASTRO — COLETA EXPRESS (${tipoDoc})*`,
+                '',
+                `📋 *${tipoDoc === 'CPF' ? 'Pessoa Física' : 'Empresa'}*`,
+                `${tipoDoc}: ${mascaraDoc(p.documento)}`,
+                `${labelRazao}: ${p.razao_social}`,
+                `${labelFantasia}: ${p.nome_fantasia || '(não informado)'}`,
+                `E-mail: ${p.email}`,
+                `Telefone: ${mascaraTelefone(p.telefone)}`,
+                '',
+                '📍 *Endereço*',
+                p.endereco,
+                `${p.cidade} / ${p.uf}`,
+                `CEP: ${mascaraCEP(p.cep)}`,
+                '',
+                '🏦 *Dados Bancários*',
+                `Banco: ${p.banco_codigo} — ${p.banco_nome}`,
+                `Tipo: ${tipoLabel}`,
+                `Agência: ${p.agencia}`,
+                `Conta: ${p.conta}`,
+                `Titular: ${p.titular}`,
+                `CPF/CNPJ titular: ${p.cpf_titular}`,
+                '',
+                `🕐 Enviado em: ${new Date().toLocaleString('pt-BR')}`
+            ].join('\n');
+        }
+
+        function dispararConfete() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const cores = ['#22c55e', '#2563eb', '#facc15', '#f97316', '#ec4899'];
+            const wrap = document.createElement('div');
+            wrap.className = 'confete';
+            for (let i = 0; i < 50; i++) {
+                const s = document.createElement('span');
+                s.style.left = Math.random() * 100 + '%';
+                s.style.background = cores[Math.floor(Math.random() * cores.length)];
+                s.style.animationDelay = (Math.random() * 0.5) + 's';
+                s.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+                s.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                wrap.appendChild(s);
+            }
+            document.body.appendChild(wrap);
+            setTimeout(() => wrap.remove(), 4000);
+        }
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!tipoDocumento) { mostrarToast('Documento inválido', 'erro'); irParaEtapa(1); return; }
+            if (!bancoSelecionado) { mostrarToast('Selecione o banco', 'erro'); irParaEtapa(4); return; }
+
+            btnEnviar.disabled = true;
+            btnEnviar.innerHTML = '<span class="spinner"></span> Abrindo WhatsApp...';
+
+            const payload = {
+                tipo_documento: tipoDocumento,
+                eh_mei: !!(dadosEmpresa && dadosEmpresa.opcao_pelo_mei),
+                documento: somenteDigitos(inputDoc.value),
+                razao_social: $('razao').value,
+                nome_fantasia: $('fantasia').value,
+                email: inputEmail.value,
+                telefone: somenteDigitos(inputTelefone.value),
+                cep: somenteDigitos(inputCEP.value),
+                endereco: $('endereco').value,
+                cidade: $('cidade').value,
+                uf: $('uf').value,
+                banco_codigo: bancoSelecionado.code,
+                banco_nome: bancoSelecionado.name,
+                tipo_conta: document.querySelector('input[name="tipo_conta"]:checked').value,
+                agencia: $('agencia').value,
+                conta: $('conta').value,
+                titular: $('titular').value,
+                cpf_titular: $('cpf_titular').value
+            };
+
+            const mensagem = montarMensagem(payload);
+            const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+
+            await new Promise(r => setTimeout(r, 600));
+            window.open(url, '_blank');
+            dispararConfete();
+
+            btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
+            mostrarToast('Cadastro enviado! Abrindo WhatsApp...', 'ok');
+
+            // Limpa progresso salvo após envio
+            try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+
+            setTimeout(() => {
+                btnEnviar.disabled = false;
+                btnEnviar.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Finalizar e enviar';
+            }, 4000);
+        });
+
+        // ============================================================
+        // CARREGAR PROGRESSO (com restauração inteligente)
+        // ============================================================
+        carregarProgresso();
+
+    </script>
+</body>
+</html>
