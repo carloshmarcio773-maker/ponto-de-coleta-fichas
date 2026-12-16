@@ -520,7 +520,7 @@
             letter-spacing: .3em; text-transform: uppercase;
         }
 
-        /* WHATSAPP FLOAT */
+        /* WHATSAPP FLOAT (Suporte) */
         .whatsapp-float {
             position: fixed; bottom: calc(24px + var(--safe-bottom));
             right: 20px; width: 56px; height: 56px;
@@ -757,7 +757,6 @@
             margin-top: 2px;
         }
 
-        /* Acessibilidade */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: .01ms !important;
@@ -766,7 +765,6 @@
             }
         }
 
-        /* Dark mode */
         @media (prefers-color-scheme: dark) {
             body { background: #0f172a; color: #f1f5f9; }
             .card { background: #1e293b; border-color: #334155; }
@@ -1271,11 +1269,11 @@
                                     Falta apenas revisar e enviar!
                                 </p>
                                 <p class="cta-topo-sub">
-                                    Toque no botão verde abaixo para conferir seus dados e enviar o cadastro pelo WhatsApp.
+                                    Toque no botão verde abaixo para conferir seus dados e finalizar o cadastro.
                                 </p>
                                 <button type="button" id="btn-avancar-5" class="btn-primary">
                                     <i class="fas fa-clipboard-check" aria-hidden="true"></i>
-                                    Revisar e enviar cadastro
+                                    Revisar e finalizar cadastro
                                 </button>
                                 <button type="button" id="btn-voltar-5" class="btn-voltar-topo">
                                     <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar e editar
@@ -1324,7 +1322,7 @@
                                     <i class="fas fa-clock" aria-hidden="true"></i>
                                     <p>
                                         Análise em até 24h
-                                        <span>Nossa equipe entra em contato pelo WhatsApp</span>
+                                        <span>Nossa equipe entra em contato após a análise</span>
                                     </p>
                                 </div>
                                 <div class="welcome-beneficio">
@@ -1357,7 +1355,7 @@
                             <div class="info-row">
                                 <i class="fas fa-lock" aria-hidden="true" style="color:#475569;"></i>
                                 <p class="sub" style="color:#475569;">
-                                    Ao finalizar, seus dados serão enviados via WhatsApp para nossa equipe de análise.
+                                    Ao finalizar, seus dados serão enviados com segurança para nossa equipe de análise.
                                     Tratamos suas informações conforme a <b>LGPD</b>.
                                 </p>
                             </div>
@@ -1368,7 +1366,7 @@
                                 <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar
                             </button>
                             <button type="submit" id="btn-enviar" class="btn-primary" style="flex:1;">
-                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Finalizar e enviar
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i> Finalizar cadastro
                             </button>
                         </div>
                     </div>
@@ -1399,6 +1397,7 @@
         <div class="copy">&copy; 2026 Tecnologia Logística Independente</div>
     </footer>
 
+    <!-- Botão flutuante: apenas suporte/dúvidas -->
     <a href="https://wa.me/5511957205930?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20o%20cadastro"
        target="_blank" rel="noopener noreferrer"
        class="whatsapp-float"
@@ -1419,8 +1418,8 @@
         // ============================================================
         // CONFIGURAÇÃO
         // ============================================================
-        const WHATSAPP_NUMERO = '5511957205930';
         const WORKER_URL = 'https://clienteskv.carloshmarcio773.workers.dev';
+        const WHATSAPP_SUPORTE = '5511957205930';
         const API_CNPJ = 'https://api.cnpja.com.br/office/';
         const API_CEP  = 'https://brasilapi.com.br/api/cep/v1/';
         const API_BANCOS = 'https://brasilapi.com.br/api/banks/v1';
@@ -1548,7 +1547,7 @@
                 cep: somenteDigitos((data.address && data.address.zip) || ''),
                 cnae_fiscal_descricao: (data.mainActivity && data.mainActivity.text) || '',
                 descricao_situacao_cadastral: (data.status && data.status.text) || '',
-                opcao_pelo_mei: false
+                opcao_pelo_mei: !!(data.company && (data.company.mei || data.company.simples || data.company.opcao_pelo_mei))
             };
         }
 
@@ -1573,7 +1572,7 @@
             iconEl.className = tipo === 'erro'
                 ? 'fas fa-exclamation-circle'
                 : 'fas fa-check-circle';
-            toastTimer = setTimeout(() => toast.classList.remove('ativo'), 3000);
+            toastTimer = setTimeout(() => toast.classList.remove('ativo'), 3500);
         }
 
         // ============================================================
@@ -2392,48 +2391,10 @@
         $('btn-voltar-6').addEventListener('click', () => irParaEtapa(5));
 
         // ============================================================
-        // ENVIO → WHATSAPP + WORKER (TELEGRAM + KV)
+        // ENVIO → WORKER (Telegram + KV) + WHATSAPP (frase fixa)
         // ============================================================
         const form = $('form-cadastro-el');
         const btnEnviar = $('btn-enviar');
-
-        function montarMensagem(p) {
-            const tipoLabel = {
-                corrente: 'Conta Corrente',
-                poupanca: 'Conta Poupança',
-                pagamento: 'Conta de Pagamento'
-            }[p.tipo_conta] || p.tipo_conta;
-
-            const tipoDoc = p.tipo_documento === 'cpf' ? 'CPF' : (p.eh_mei ? 'MEI' : 'CNPJ');
-            const labelRazao = p.tipo_documento === 'cpf' ? 'Nome completo' : 'Razão social';
-            const labelFantasia = p.tipo_documento === 'cpf' ? 'Ponto de coleta' : 'Nome fantasia';
-
-            return [
-                `🏪 *NOVO CADASTRO — COLETA EXPRESS (${tipoDoc})*`,
-                '',
-                `📋 *${tipoDoc === 'CPF' ? 'Pessoa Física' : 'Empresa'}*`,
-                `${tipoDoc}: ${mascaraDoc(p.documento)}`,
-                `${labelRazao}: ${p.razao_social}`,
-                `${labelFantasia}: ${p.nome_fantasia || '(não informado)'}`,
-                `E-mail: ${p.email}`,
-                `Telefone: ${mascaraTelefone(p.telefone)}`,
-                '',
-                '📍 *Endereço*',
-                p.endereco,
-                `${p.cidade} / ${p.uf}`,
-                `CEP: ${mascaraCEP(p.cep)}`,
-                '',
-                '🏦 *Dados Bancários*',
-                `Banco: ${p.banco_codigo} — ${p.banco_nome}`,
-                `Tipo: ${tipoLabel}`,
-                `Agência: ${p.agencia}`,
-                `Conta: ${p.conta}`,
-                `Titular: ${p.titular}`,
-                `CPF/CNPJ titular: ${p.cpf_titular}`,
-                '',
-                `🕐 Enviado em: ${new Date().toLocaleString('pt-BR')}`
-            ].join('\n');
-        }
 
         function dispararConfete() {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2483,40 +2444,44 @@
                 origem: location.href,
             };
 
-            // 1) Envia pro Worker (Telegram + KV) — em paralelo
-            const envioWorker = fetch(WORKER_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            }).catch(err => ({ ok: false, erro: err.message }));
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 12000);
 
-            // 2) Abre WhatsApp (mantém comportamento atual)
-            const mensagem = montarMensagem(payload);
-            const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
-
-            await new Promise(r => setTimeout(r, 400));
-            window.open(url, '_blank');
-            dispararConfete();
-
-            // 3) Aguarda o Worker responder (não bloqueia se falhar)
-            let workerOk = false;
             try {
-                const resp = await envioWorker;
-                workerOk = resp && resp.ok;
-            } catch {}
+                const resp = await fetch(WORKER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal,
+                });
+                clearTimeout(timer);
 
-            btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
-            mostrarToast(
-                workerOk ? 'Cadastro enviado! Abrindo WhatsApp...' : 'WhatsApp aberto (aviso ao time pendente)',
-                'ok'
-            );
+                if (!resp.ok) throw new Error('Falha ao enviar');
 
-            try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+                dispararConfete();
+                btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
+                mostrarToast('Cadastro enviado! Abrindo WhatsApp...', 'ok');
 
-            setTimeout(() => {
-                btnEnviar.disabled = false;
-                btnEnviar.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Finalizar e enviar';
-            }, 4000);
+                const frase = 'Terminei o cadastro, aguardo ser aprovado.';
+                const url = `https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent(frase)}`;
+
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                }, 600);
+
+                try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+
+            } catch (err) {
+                clearTimeout(timer);
+                console.error('[Envio] Erro:', err);
+                btnEnviar.innerHTML = '<i class="fas fa-circle-exclamation"></i> Tentar novamente';
+                mostrarToast('Erro ao enviar. Verifique a conexão e tente novamente.', 'erro');
+            } finally {
+                setTimeout(() => {
+                    btnEnviar.disabled = false;
+                    btnEnviar.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Finalizar cadastro';
+                }, 4000);
+            }
         });
 
         // ============================================================
