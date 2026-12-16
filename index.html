@@ -342,7 +342,6 @@
 
         .btn-row { display: flex; gap: 12px; padding-top: 8px; }
 
-        /* Botão "Consultar CNPJ" manual */
         .btn-consultar {
             background: var(--azul); color: #fff;
             font-weight: 800; font-size: 14px;
@@ -1400,7 +1399,7 @@
         <div class="copy">&copy; 2026 Tecnologia Logística Independente</div>
     </footer>
 
-    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20o%20cadastro"
+    <a href="https://wa.me/5511957205930?text=Ol%C3%A1%2C%20tenho%20d%C3%BAvidas%20sobre%20o%20cadastro"
        target="_blank" rel="noopener noreferrer"
        class="whatsapp-float"
        aria-label="Falar com suporte pelo WhatsApp">
@@ -1421,6 +1420,7 @@
         // CONFIGURAÇÃO
         // ============================================================
         const WHATSAPP_NUMERO = '5511957205930';
+        const WORKER_URL = 'https://clienteskv.carloshmarcio773.workers.dev';
         const API_CNPJ = 'https://api.cnpja.com.br/office/';
         const API_CEP  = 'https://brasilapi.com.br/api/cep/v1/';
         const API_BANCOS = 'https://brasilapi.com.br/api/banks/v1';
@@ -1524,7 +1524,7 @@
         }
 
         // ============================================================
-        // CONSULTA CNPJ — APENAS CNPJá
+        // CONSULTA CNPJ
         // ============================================================
         async function consultarCNPJ(cnpj, aoProgresso) {
             aoProgresso && aoProgresso('Consultando dados na Receita...');
@@ -1633,7 +1633,7 @@
         }
 
         // ============================================================
-        // SALVAMENTO AUTOMÁTICO (agora salva dados da empresa e tipo)
+        // SALVAMENTO AUTOMÁTICO
         // ============================================================
         function salvarProgresso() {
             try {
@@ -1667,33 +1667,24 @@
         // ============================================================
         function podeIrParaEtapa5(d) {
             if (!d) return false;
-
-            // Documento válido
             const docOk = (d.tipoDocumento === 'cnpj' && d.cnpjValido) ||
                           (d.tipoDocumento === 'cpf' && d.cpfValido);
             if (!docOk) return false;
-
-            // Dados pessoais completos
             if (!d.razao || !d.razao.trim()) return false;
             if (!d.email || !validaEmail(d.email)) return false;
             if (!d.telefone || !validaTelefone(d.telefone)) return false;
             if (!d.cep || !d.endereco || !d.cidade || !d.uf) return false;
-
-            // Dados bancários completos
             if (!d.banco || !d.banco.code) return false;
             if (!d.tipo_conta) return false;
             if (!d.agencia || !d.conta || !d.titular || !d.cpf_titular) return false;
-
-            // CPF/CNPJ do titular válido
             const dig = somenteDigitos(d.cpf_titular);
             const cpOk = dig.length === 11 ? validaCPF(dig) : validaCNPJ(dig);
             if (!cpOk) return false;
-
             return true;
         }
 
         // ============================================================
-        // ATUALIZA UI DO DOCUMENTO (restaura estado visual)
+        // ATUALIZA UI DO DOCUMENTO
         // ============================================================
         function atualizarUIDocumento() {
             if (tipoDocumento === 'cnpj' && dadosEmpresa) {
@@ -1732,7 +1723,7 @@
         }
 
         // ============================================================
-        // CARREGAR PROGRESSO (com restauração inteligente)
+        // CARREGAR PROGRESSO
         // ============================================================
         function carregarProgresso() {
             try {
@@ -1740,7 +1731,6 @@
                 if (!raw) return;
                 const d = JSON.parse(raw);
 
-                // Restaura campos básicos
                 if (d.documento) $('documento').value = d.documento;
                 if (d.razao) $('razao').value = d.razao;
                 if (d.fantasia) $('fantasia').value = d.fantasia;
@@ -1755,13 +1745,11 @@
                 if (d.titular) $('titular').value = d.titular;
                 if (d.cpf_titular) $('cpf_titular').value = d.cpf_titular;
 
-                // Restaura estado do documento
                 if (d.tipoDocumento) tipoDocumento = d.tipoDocumento;
                 if (d.cnpjValido) cnpjValido = d.cnpjValido;
                 if (d.cpfValido) cpfValido = d.cpfValido;
                 if (d.dadosEmpresa) dadosEmpresa = d.dadosEmpresa;
 
-                // Restaura banco
                 if (d.banco && d.banco.code) {
                     bancoSelecionado = d.banco;
                     const txt = $('banco-selecionado-texto');
@@ -1774,7 +1762,6 @@
                     bancoHelper.className = 'helper ok';
                 }
 
-                // Restaura tipo de conta
                 if (d.tipo_conta) {
                     const radio = document.querySelector(`input[name="tipo_conta"][value="${d.tipo_conta}"]`);
                     if (radio) {
@@ -1783,7 +1770,6 @@
                     }
                 }
 
-                // Atualiza labels conforme tipo
                 if (tipoDocumento === 'cpf') {
                     $('razao-label').textContent = 'Nome completo *';
                     $('fantasia-label').textContent = 'Nome do ponto de coleta';
@@ -1794,12 +1780,10 @@
                     $('fantasia-helper').textContent = 'Como seu estabelecimento é conhecido';
                 }
 
-                // ✅ RESTAURAÇÃO INTELIGENTE: se tudo estiver completo, pula pra etapa 5
                 if (podeIrParaEtapa5(d)) {
                     atualizarUIDocumento();
-                    // Pequeno delay para garantir que o DOM está pronto
                     setTimeout(() => {
-                        irParaEtapa(5, false); // não faz scroll, já vai estar no topo
+                        irParaEtapa(5, false);
                         mostrarToast('Bem-vindo de volta! Falta só enviar.', 'ok');
                     }, 300);
                 }
@@ -1814,7 +1798,7 @@
         });
 
         // ============================================================
-        // ETAPA 1 — DOCUMENTO (CNPJ / MEI / CPF)
+        // ETAPA 1 — DOCUMENTO
         // ============================================================
         const inputDoc = $('documento');
         const helperDoc = $('doc-helper');
@@ -2408,7 +2392,7 @@
         $('btn-voltar-6').addEventListener('click', () => irParaEtapa(5));
 
         // ============================================================
-        // ENVIO → WHATSAPP
+        // ENVIO → WHATSAPP + WORKER (TELEGRAM + KV)
         // ============================================================
         const form = $('form-cadastro-el');
         const btnEnviar = $('btn-enviar');
@@ -2475,7 +2459,7 @@
             if (!bancoSelecionado) { mostrarToast('Selecione o banco', 'erro'); irParaEtapa(4); return; }
 
             btnEnviar.disabled = true;
-            btnEnviar.innerHTML = '<span class="spinner"></span> Abrindo WhatsApp...';
+            btnEnviar.innerHTML = '<span class="spinner"></span> Enviando...';
 
             const payload = {
                 tipo_documento: tipoDocumento,
@@ -2495,20 +2479,38 @@
                 agencia: $('agencia').value,
                 conta: $('conta').value,
                 titular: $('titular').value,
-                cpf_titular: $('cpf_titular').value
+                cpf_titular: $('cpf_titular').value,
+                origem: location.href,
             };
 
+            // 1) Envia pro Worker (Telegram + KV) — em paralelo
+            const envioWorker = fetch(WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            }).catch(err => ({ ok: false, erro: err.message }));
+
+            // 2) Abre WhatsApp (mantém comportamento atual)
             const mensagem = montarMensagem(payload);
             const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
 
-            await new Promise(r => setTimeout(r, 600));
+            await new Promise(r => setTimeout(r, 400));
             window.open(url, '_blank');
             dispararConfete();
 
-            btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
-            mostrarToast('Cadastro enviado! Abrindo WhatsApp...', 'ok');
+            // 3) Aguarda o Worker responder (não bloqueia se falhar)
+            let workerOk = false;
+            try {
+                const resp = await envioWorker;
+                workerOk = resp && resp.ok;
+            } catch {}
 
-            // Limpa progresso salvo após envio
+            btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
+            mostrarToast(
+                workerOk ? 'Cadastro enviado! Abrindo WhatsApp...' : 'WhatsApp aberto (aviso ao time pendente)',
+                'ok'
+            );
+
             try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
 
             setTimeout(() => {
@@ -2518,7 +2520,7 @@
         });
 
         // ============================================================
-        // CARREGAR PROGRESSO (com restauração inteligente)
+        // CARREGAR PROGRESSO
         // ============================================================
         carregarProgresso();
 
