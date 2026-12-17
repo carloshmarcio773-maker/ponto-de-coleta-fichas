@@ -294,8 +294,9 @@
             outline: none; border-color: var(--azul);
             box-shadow: 0 0 0 4px rgba(37,99,235,.15);
         }
-        .input-base.erro { border-color: var(--vermelho); background: #fef2f2; }
-        .input-base.ok { border-color: var(--verde); background: #f0fdf4; }
+        /* ✅ CORRIGIDO: só a borda muda, o fundo permanece sempre o padrão */
+        .input-base.erro { border-color: var(--vermelho); }
+        .input-base.ok   { border-color: var(--verde); }
 
         .input-wrap { position: relative; }
         .input-icon {
@@ -552,12 +553,7 @@
             100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
         }
 
-        /* CAMPOS PREENCHIDOS */
-        .campo-preenchido { animation: flashOk .6s ease; }
-        @keyframes flashOk {
-            0% { background: #dcfce7; }
-            100% { background: #fff; }
-        }
+        /* ✅ REMOVIDO: bloco .campo-preenchido / @keyframes flashOk (causava o piscar branco/verde ao digitar) */
 
         /* FORÇA DE SENHA */
         .forca-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -771,6 +767,9 @@
             .nav { background: rgba(15,23,42,.9); border-color: #334155; }
             .nav-logo-title { color: #f1f5f9; }
             .input-base { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+            /* ✅ Garante que no dark mode o campo mantenha o fundo escuro mesmo em .ok/.erro */
+            .input-base.ok   { background: #0f172a; }
+            .input-base.erro { background: #0f172a; }
             .field-label { color: #cbd5e1; }
             .helper { color: #94a3b8; }
             .resumo-bloco, .info-box { background: #0f172a; border-color: #334155; }
@@ -2060,10 +2059,9 @@
                     inputCEP.classList.remove('erro');
                     helperCEP.textContent = 'Endereço preenchido automaticamente';
                     helperCEP.className = 'helper ok';
+                    // ✅ CORRIGIDO: removido o flash verde (campo-preenchido)
                     ['endereco', 'cidade', 'uf'].forEach(id => {
-                        const el = $(id);
-                        el.classList.add('campo-preenchido');
-                        setTimeout(() => el.classList.remove('campo-preenchido'), 700);
+                        $(id).classList.remove('erro');
                     });
                 } catch {
                     inputCEP.classList.add('erro');
@@ -2398,97 +2396,90 @@
 
         function dispararConfete() {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const cores = ['#22c55e', '#2563eb', '#facc15', '#f97316', '#ec4899'];
+            const cores = ['#2563eb', '#22c55e', '#facc15', '#ef4444', '#f97316', '#a855f7'];
             const wrap = document.createElement('div');
             wrap.className = 'confete';
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 60; i++) {
                 const s = document.createElement('span');
                 s.style.left = Math.random() * 100 + '%';
                 s.style.background = cores[Math.floor(Math.random() * cores.length)];
-                s.style.animationDelay = (Math.random() * 0.5) + 's';
-                s.style.animationDuration = (2 + Math.random() * 1.5) + 's';
-                s.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                s.style.animationDelay = (Math.random() * 0.6) + 's';
+                s.style.animationDuration = (2 + Math.random() * 2) + 's';
                 wrap.appendChild(s);
             }
             document.body.appendChild(wrap);
-            setTimeout(() => wrap.remove(), 4000);
+            setTimeout(() => wrap.remove(), 6000);
         }
 
-        form.addEventListener('submit', async e => {
-            e.preventDefault();
-            if (!tipoDocumento) { mostrarToast('Documento inválido', 'erro'); irParaEtapa(1); return; }
-            if (!bancoSelecionado) { mostrarToast('Selecione o banco', 'erro'); irParaEtapa(4); return; }
-
-            btnEnviar.disabled = true;
-            btnEnviar.innerHTML = '<span class="spinner"></span> Enviando...';
-
-            const payload = {
+        function montarPayload() {
+            return {
+                documento: $('documento').value,
                 tipo_documento: tipoDocumento,
-                eh_mei: !!(dadosEmpresa && dadosEmpresa.opcao_pelo_mei),
-                documento: somenteDigitos(inputDoc.value),
                 razao_social: $('razao').value,
                 nome_fantasia: $('fantasia').value,
-                email: inputEmail.value,
-                telefone: somenteDigitos(inputTelefone.value),
-                cep: somenteDigitos(inputCEP.value),
+                email: $('email').value,
+                telefone: $('telefone').value,
+                cep: $('cep').value,
                 endereco: $('endereco').value,
                 cidade: $('cidade').value,
                 uf: $('uf').value,
-                banco_codigo: bancoSelecionado.code,
-                banco_nome: bancoSelecionado.name,
-                tipo_conta: document.querySelector('input[name="tipo_conta"]:checked').value,
+                banco: bancoSelecionado,
+                tipo_conta: document.querySelector('input[name="tipo_conta"]:checked')?.value || '',
                 agencia: $('agencia').value,
                 conta: $('conta').value,
                 titular: $('titular').value,
-                cpf_titular: $('cpf_titular').value,
-                origem: location.href,
+                cpf_cnpj_titular: $('cpf_titular').value,
+                dados_empresa: dadosEmpresa,
+                origem: 'site_coleta_express',
+                enviado_em: new Date().toISOString()
             };
+        }
 
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 12000);
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (btnEnviar.disabled) return;
+
+            const textoOriginal = btnEnviar.innerHTML;
+            btnEnviar.disabled = true;
+            btnEnviar.innerHTML = '<span class="spinner"></span> Enviando...';
 
             try {
-                const resp = await fetch(WORKER_URL, {
+                const payload = montarPayload();
+                const res = await fetch(WORKER_URL + '/cadastro', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal,
+                    body: JSON.stringify(payload)
                 });
-                clearTimeout(timer);
-
-                if (!resp.ok) throw new Error('Falha ao enviar');
+                if (!res.ok) throw new Error('Falha no envio: ' + res.status);
 
                 dispararConfete();
-                btnEnviar.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
-                mostrarToast('Cadastro enviado! Abrindo WhatsApp...', 'ok');
+                mostrarToast('Cadastro enviado com sucesso!', 'ok');
 
-                const frase = 'Terminei o cadastro, aguardo ser aprovado.';
-                const url = `https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent(frase)}`;
+                const msg = encodeURIComponent(
+                    `Olá! Acabei de finalizar meu cadastro no Coleta Express.\n\n` +
+                    `Documento: ${$('documento').value}\n` +
+                    `Nome: ${$('razao').value}\n` +
+                    `Telefone: ${$('telefone').value}\n` +
+                    `Cidade: ${$('cidade').value}/${$('uf').value}`
+                );
 
                 setTimeout(() => {
-                    window.open(url, '_blank');
-                }, 600);
+                    window.location.href = `https://wa.me/${WHATSAPP_SUPORTE}?text=${msg}`;
+                }, 1300);
 
-                try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-
+                try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
             } catch (err) {
-                clearTimeout(timer);
-                console.error('[Envio] Erro:', err);
-                btnEnviar.innerHTML = '<i class="fas fa-circle-exclamation"></i> Tentar novamente';
-                mostrarToast('Erro ao enviar. Verifique a conexão e tente novamente.', 'erro');
-            } finally {
-                setTimeout(() => {
-                    btnEnviar.disabled = false;
-                    btnEnviar.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Finalizar cadastro';
-                }, 4000);
+                console.error('Erro no envio:', err);
+                mostrarToast('Erro ao enviar. Tente novamente.', 'erro');
+                btnEnviar.disabled = false;
+                btnEnviar.innerHTML = textoOriginal;
             }
         });
 
         // ============================================================
-        // CARREGAR PROGRESSO
+        // INICIALIZAÇÃO
         // ============================================================
         carregarProgresso();
-
     </script>
 </body>
 </html>
